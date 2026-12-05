@@ -40,19 +40,70 @@
 <script type="module" src="../dist/livebox-tv-card.js"></script>
 </head>
 <body>
-<p><strong>Démo de Livebox TV Card</strong> : décodeurs simulés, aucune commande n'est envoyée.
-  Les appels de services que la carte ferait dans Home Assistant s'affichent en bas de la page.
-  <a href="https://github.com/aubierr/ha-livebox-card">Dépôt GitHub</a></p>
+<p><strong data-t="title"></strong> <span data-t="intro"></span>
+  <a href="https://github.com/aubierr/ha-livebox-card" data-t="repo"></a></p>
 <div class="bar">
-  <label>Nombre de décodeurs <input id="count" type="number" min="1" max="8" value="1"></label>
-  <button onclick="document.body.classList.toggle('dark')">Thème clair/sombre</button>
-  <button onclick="toggleAll()">Allumer/éteindre tous (simulé)</button>
+  <label><span data-t="lang"></span> <select id="lang"></select></label>
+  <label><span data-t="count"></span> <input id="count" type="number" min="1" max="8" value="1"></label>
+  <button onclick="document.body.classList.toggle('dark')" data-t="theme"></button>
+  <button onclick="toggleAll()" data-t="toggle"></button>
 </div>
 <div class="wrap" id="cards"></div>
-<p>Appels de services :</p>
+<p data-t="log"></p>
 <div id="log"></div>
 <script>
   const params = new URLSearchParams(location.search);
+
+  // textes de la démo ; la carte, elle, reçoit la langue via hass.locale.language comme dans Home Assistant
+  const T = {
+    en: { name: "English", title: "Livebox TV Card demo:", intro: "simulated set-top boxes, no command is sent. The service calls the card would make in Home Assistant are shown at the bottom of the page.", repo: "GitHub repository", lang: "Language", count: "Number of set-top boxes", theme: "Light/dark theme", toggle: "Turn all on/off (simulated)", log: "Service calls:", box: "Set-top box {n}", program: "Program", news: "News" },
+    fr: { name: "Français", title: "Démo de Livebox TV Card :", intro: "décodeurs simulés, aucune commande n'est envoyée. Les appels de services que la carte ferait dans Home Assistant s'affichent en bas de la page.", repo: "Dépôt GitHub", lang: "Langue", count: "Nombre de décodeurs", theme: "Thème clair/sombre", toggle: "Allumer/éteindre tous (simulé)", log: "Appels de services :", box: "Décodeur {n}", program: "Programme", news: "Journal" },
+    de: { name: "Deutsch", title: "Demo der Livebox TV Card:", intro: "simulierte Receiver, es werden keine Befehle gesendet. Die Dienstaufrufe, die die Karte in Home Assistant ausführen würde, erscheinen unten auf der Seite.", repo: "GitHub-Repository", lang: "Sprache", count: "Anzahl der Receiver", theme: "Helles/dunkles Design", toggle: "Alle ein-/ausschalten (simuliert)", log: "Dienstaufrufe:", box: "Receiver {n}", program: "Sendung", news: "Nachrichten" },
+    es: { name: "Español", title: "Demo de Livebox TV Card:", intro: "descodificadores simulados, no se envía ningún comando. Las llamadas a servicios que la tarjeta haría en Home Assistant aparecen al final de la página.", repo: "Repositorio de GitHub", lang: "Idioma", count: "Número de descodificadores", theme: "Tema claro/oscuro", toggle: "Encender/apagar todos (simulado)", log: "Llamadas a servicios:", box: "Descodificador {n}", program: "Programa", news: "Informativo" },
+    it: { name: "Italiano", title: "Demo di Livebox TV Card:", intro: "decoder simulati, nessun comando viene inviato. Le chiamate ai servizi che la scheda farebbe in Home Assistant compaiono in fondo alla pagina.", repo: "Repository GitHub", lang: "Lingua", count: "Numero di decoder", theme: "Tema chiaro/scuro", toggle: "Accendi/spegni tutti (simulato)", log: "Chiamate ai servizi:", box: "Decoder {n}", program: "Programma", news: "Telegiornale" },
+    nl: { name: "Nederlands", title: "Demo van Livebox TV Card:", intro: "gesimuleerde decoders, er worden geen opdrachten verstuurd. De service-aanroepen die de kaart in Home Assistant zou doen, verschijnen onderaan de pagina.", repo: "GitHub-repository", lang: "Taal", count: "Aantal decoders", theme: "Licht/donker thema", toggle: "Alles aan/uit (gesimuleerd)", log: "Service-aanroepen:", box: "Decoder {n}", program: "Programma", news: "Journaal" },
+    pl: { name: "Polski", title: "Demo Livebox TV Card:", intro: "symulowane dekodery, żadne polecenia nie są wysyłane. Wywołania usług, które karta wykonałaby w Home Assistant, są wyświetlane na dole strony.", repo: "Repozytorium GitHub", lang: "Język", count: "Liczba dekoderów", theme: "Motyw jasny/ciemny", toggle: "Włącz/wyłącz wszystkie (symulacja)", log: "Wywołania usług:", box: "Dekoder {n}", program: "Program", news: "Wiadomości" },
+    pt: { name: "Português", title: "Demonstração do Livebox TV Card:", intro: "boxes simuladas, nenhum comando é enviado. As chamadas de serviços que o cartão faria no Home Assistant aparecem no fundo da página.", repo: "Repositório GitHub", lang: "Idioma", count: "Número de boxes", theme: "Tema claro/escuro", toggle: "Ligar/desligar todas (simulado)", log: "Chamadas de serviços:", box: "Box {n}", program: "Programa", news: "Telejornal" },
+    "pt-BR": { name: "Português (Brasil)", title: "Demonstração do Livebox TV Card:", intro: "decodificadores simulados, nenhum comando é enviado. As chamadas de serviço que o cartão faria no Home Assistant aparecem no final da página.", repo: "Repositório no GitHub", lang: "Idioma", count: "Número de decodificadores", theme: "Tema claro/escuro", toggle: "Ligar/desligar todos (simulado)", log: "Chamadas de serviço:", box: "Decodificador {n}", program: "Programa", news: "Jornal" },
+    sv: { name: "Svenska", title: "Demo av Livebox TV Card:", intro: "simulerade digitalboxar, inga kommandon skickas. Tjänsteanropen som kortet skulle göra i Home Assistant visas längst ner på sidan.", repo: "GitHub-arkiv", lang: "Språk", count: "Antal digitalboxar", theme: "Ljust/mörkt tema", toggle: "Slå på/av alla (simulerat)", log: "Tjänsteanrop:", box: "Digitalbox {n}", program: "Program", news: "Nyheter" },
+    da: { name: "Dansk", title: "Demo af Livebox TV Card:", intro: "simulerede tv-bokse, der sendes ingen kommandoer. De tjenestekald, kortet ville foretage i Home Assistant, vises nederst på siden.", repo: "GitHub-repository", lang: "Sprog", count: "Antal tv-bokse", theme: "Lyst/mørkt tema", toggle: "Tænd/sluk alle (simuleret)", log: "Tjenestekald:", box: "Tv-boks {n}", program: "Program", news: "Nyheder" },
+    nb: { name: "Norsk", title: "Demo av Livebox TV Card:", intro: "simulerte TV-dekodere, ingen kommandoer sendes. Tjenestekallene kortet ville gjort i Home Assistant, vises nederst på siden.", repo: "GitHub-repository", lang: "Språk", count: "Antall TV-dekodere", theme: "Lyst/mørkt tema", toggle: "Slå alle på/av (simulert)", log: "Tjenestekall:", box: "TV-dekoder {n}", program: "Program", news: "Nyheter" },
+    cs: { name: "Čeština", title: "Ukázka Livebox TV Card:", intro: "simulované set-top boxy, žádné příkazy se neodesílají. Volání služeb, která by karta provedla v Home Assistantu, se zobrazují dole na stránce.", repo: "Repozitář na GitHubu", lang: "Jazyk", count: "Počet set-top boxů", theme: "Světlý/tmavý motiv", toggle: "Zapnout/vypnout vše (simulace)", log: "Volání služeb:", box: "Set-top box {n}", program: "Pořad", news: "Zprávy" },
+    ru: { name: "Русский", title: "Демо Livebox TV Card:", intro: "приставки симулируются, команды не отправляются. Вызовы служб, которые карточка выполнила бы в Home Assistant, показаны внизу страницы.", repo: "Репозиторий GitHub", lang: "Язык", count: "Количество приставок", theme: "Светлая/тёмная тема", toggle: "Включить/выключить все (симуляция)", log: "Вызовы служб:", box: "Приставка {n}", program: "Передача", news: "Новости" },
+    uk: { name: "Українська", title: "Демо Livebox TV Card:", intro: "приставки симульовано, команди не надсилаються. Виклики служб, які картка виконала б у Home Assistant, показано внизу сторінки.", repo: "Репозиторій GitHub", lang: "Мова", count: "Кількість приставок", theme: "Світла/темна тема", toggle: "Увімкнути/вимкнути всі (симуляція)", log: "Виклики служб:", box: "Приставка {n}", program: "Передача", news: "Новини" },
+    "zh-Hans": { name: "简体中文", title: "Livebox TV Card 演示：", intro: "机顶盒为模拟设备，不会发送任何命令。卡片在 Home Assistant 中会执行的服务调用显示在页面底部。", repo: "GitHub 仓库", lang: "语言", count: "机顶盒数量", theme: "浅色/深色主题", toggle: "全部开启/关闭（模拟）", log: "服务调用：", box: "机顶盒 {n}", program: "节目", news: "新闻" },
+  };
+  const resolveLang = (raw) => {
+    const l = String(raw || "").replace("_", "-").toLowerCase();
+    if (l === "pt-br") return "pt-BR";
+    if (l.startsWith("zh")) return "zh-Hans";
+    const base = l.split("-")[0];
+    if (base === "no" || base === "nn") return "nb";
+    return T[base] ? base : null;
+  };
+  // ?lang=de : langue de la démo et de la carte (par défaut celle du navigateur)
+  let lang = resolveLang(params.get("lang")) || resolveLang(navigator.language) || "en";
+  const tt = (k, n) => (T[lang][k] ?? T.en[k]).replace("{n}", n);
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = tt(el.dataset.t)));
+    // les décodeurs déjà créés prennent le nom dans la nouvelle langue
+    Object.values(states).forEach((st) => {
+      const i = st.entity_id.startsWith("media_player.") && st.entity_id.split("_").pop();
+      if (i) st.attributes = { ...st.attributes, friendly_name: tt("box", i) };
+    });
+  }
+  const langSel = document.getElementById("lang");
+  langSel.innerHTML = Object.entries(T).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+  langSel.value = lang;
+  langSel.addEventListener("change", () => {
+    lang = langSel.value;
+    const u = new URL(location.href);
+    u.searchParams.set("lang", lang);
+    history.replaceState(null, "", u);
+    applyLang();
+    push();
+  });
   // ?apercu=sombre (défaut) ou ?apercu=clair : mise en page des captures du README (2 décodeurs)
   const apercu = params.get("apercu");
   if (apercu !== null) document.body.classList.add("apercu", apercu === "clair" ? "light" : "dark");
@@ -77,9 +128,9 @@
         entity_id: id,
         state: veille ? "off" : "playing",
         attributes: {
-          friendly_name: `Décodeur ${i}`,
+          friendly_name: tt("box", i),
           source_list: list, source: src,
-          media_title: i === 1 ? "7. ARTE - Les routes de l'impossible" : src + " - Programme",
+          media_title: i === 1 ? "7. ARTE - Les routes de l'impossible" : src + " - " + tt("program"),
           media_series_title: i === 1 ? "Les routes de l'impossible" : null,
           media_season: i === 1 ? 2 : null, media_episode: i === 1 ? 5 : null,
           media_duration: 3000, media_position: 0, media_position_updated_at: now,
@@ -100,6 +151,8 @@
   const userData = {}; // simule frontend/get_user_data et set_user_data
   const hass = () => ({
     states: { ...states },
+    language: lang,
+    locale: { language: lang },
     callWS: async (msg) => {
       if (msg.type === "frontend/get_user_data") return { value: userData[msg.key] ?? null };
       if (msg.type === "frontend/set_user_data") {
@@ -115,7 +168,7 @@
       const id = data.entity_id;
       if (!states[id] || d !== "media_player") return;
       if (s === "select_source") {
-        setTimeout(() => update(id, {}, { source: data.source, media_title: data.source + " - Journal", entity_picture: "https://picsum.photos/seed/" + encodeURIComponent(data.source) + "/800/450", media_series_title: null, media_season: null, media_episode: null, media_position: 0, media_position_updated_at: new Date().toISOString(), media_duration: 1800 }), 1500);
+        setTimeout(() => update(id, {}, { source: data.source, media_title: data.source + " - " + tt("news"), entity_picture: "https://picsum.photos/seed/" + encodeURIComponent(data.source) + "/800/450", media_series_title: null, media_season: null, media_episode: null, media_position: 0, media_position_updated_at: new Date().toISOString(), media_duration: 1800 }), 1500);
       }
       if (s === "media_play_pause") update(id, { state: states[id].state === "playing" ? "paused" : "playing" });
       if (s === "volume_mute") update(id, {}, { is_volume_muted: data.is_volume_muted });
@@ -162,6 +215,7 @@
     history.replaceState(null, "", u);
     render(+input.value);
   });
+  applyLang();
   customElements.whenDefined("livebox-tv-card").then(() => render(+input.value));
 </script>
 </body>

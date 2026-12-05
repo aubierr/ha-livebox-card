@@ -346,15 +346,384 @@ const LIGHT_LOGOS = new Set([
   "martinique-1ere.png", "guyane-1ere.png", "canal-10-guadeloupe.png", "rtp-3.png",
 ]);
 
+/*
+ * Traductions de l'interface. La langue suit celle de l'utilisateur dans Home Assistant
+ * (hass.locale.language), avec repli sur l'anglais pour une langue ou une clé absente.
+ * Codes de langue de Home Assistant : pt-BR, nb (norvégien), zh-Hans (chinois simplifié).
+ */
+const I18N = {
+  en: {
+    back: "Back", menu: "Menu", guide: "Guide", vod: "VOD", rewind: "Rewind", play_pause: "Play / pause", forward: "Fast forward", record: "Record",
+    opt_none: "None", channels: "Channels", remote: "Remote", keypad: "Keypad", grid: "Grid", list: "List",
+    f_entity: "Livebox media player", f_remote_entity: "Remote (auto-detected if empty)", f_name: "Name",
+    f_default_panel: "Default panel", f_channel_layout: "Channel layout", f_list_height: "Maximum list height",
+    f_logo_template: "Logo URL template ({slug}, {name}, {number})", f_show_artwork: "Program artwork", f_show_progress: "Progress bar",
+    f_show_volume: "Volume controls", f_show_remote: "Remote button", f_show_keypad: "Keypad button", f_hide_guide: "Hide “GUIDE TV”",
+    f_close_on_select: "Close the list after selecting", f_power_on_delay: "Delay before changing channel after turning on",
+    f_builtin_logos: "Built-in channel logos", f_logo_path: "Built-in logos folder (empty = logos/ next to the card)",
+    err_entity: 'Please set "entity" (the Livebox media_player).', err_domain: '"entity" must be a media_player entity.', not_found: "Entity not found: {entity}",
+    st_powering: "Turning on…", st_changing: "Changing channel…", st_live: "Live", st_paused: "Paused", st_on: "On",
+    more_info: "More information", turn_on: "Turn on", turn_off: "Turn off",
+    unreachable: "Set-top box unreachable", box_standby: "Set-top box in standby", standby: "Standby",
+    prev: "Previous channel", next: "Next channel", play: "Play", pause: "Pause", vol_down: "Volume -", vol_up: "Volume +", mute: "Mute", unmute: "Unmute",
+    choose: "Choose a channel", choose_standby: "Choose a channel (turns on the set-top box)", standby_hint: "Choosing a channel turns on the set-top box.",
+    tab_all: "All", tab_fav: "Favorites", tab_recent: "Recent", search: "Search for a channel or number", clear: "Clear",
+    up: "Up", down: "Down", left: "Left", right: "Right", del: "Delete", confirm: "Confirm",
+    kp_hint: "Type a channel number", kp_sending: "Sending keys…", kp_unknown: "Unknown channel",
+    empty_fav: "No favorites. Tap a channel's star to add it.", empty_recent: "No recent channels.", empty_search: "No matching channels.", favorite: "Favorite",
+    description: "Controls the Orange TV UHD set-top box: channels, current program, remote and keypad.",
+  },
+  fr: {
+    back: "Retour", menu: "Menu", guide: "Guide", vod: "VOD", rewind: "Retour rapide", play_pause: "Lecture / pause", forward: "Avance rapide", record: "Enregistrer",
+    opt_none: "Aucun", channels: "Chaînes", remote: "Télécommande", keypad: "Pavé numérique", grid: "Grille", list: "Liste",
+    f_entity: "Lecteur multimédia Livebox", f_remote_entity: "Télécommande (auto-détectée si vide)", f_name: "Nom",
+    f_default_panel: "Panneau ouvert par défaut", f_channel_layout: "Affichage des chaînes", f_list_height: "Hauteur max. de la liste",
+    f_logo_template: "Modèle d'URL des logos ({slug}, {name}, {number})", f_show_artwork: "Visuel du programme", f_show_progress: "Barre de progression",
+    f_show_volume: "Contrôles du volume", f_show_remote: "Bouton télécommande", f_show_keypad: "Bouton pavé numérique", f_hide_guide: "Masquer « GUIDE TV »",
+    f_close_on_select: "Fermer la liste après sélection", f_power_on_delay: "Délai avant de zapper après l'allumage",
+    f_builtin_logos: "Logos des chaînes intégrés", f_logo_path: "Dossier des logos intégrés (vide = logos/ à côté de la carte)",
+    err_entity: 'Veuillez définir "entity" (le media_player de la Livebox).', err_domain: '"entity" doit être une entité media_player.', not_found: "Entité introuvable : {entity}",
+    st_powering: "Allumage…", st_changing: "Changement de chaîne…", st_live: "En direct", st_paused: "En pause", st_on: "Allumé",
+    more_info: "Plus d'informations", turn_on: "Allumer", turn_off: "Éteindre",
+    unreachable: "Décodeur injoignable", box_standby: "Décodeur en veille", standby: "En veille",
+    prev: "Chaîne précédente", next: "Chaîne suivante", play: "Lecture", pause: "Pause", vol_down: "Volume -", vol_up: "Volume +", mute: "Couper le son", unmute: "Rétablir le son",
+    choose: "Choisir une chaîne", choose_standby: "Choisir une chaîne (allume le décodeur)", standby_hint: "Choisir une chaîne allume le décodeur.",
+    tab_all: "Toutes", tab_fav: "Favoris", tab_recent: "Récentes", search: "Rechercher une chaîne ou un numéro", clear: "Effacer",
+    up: "Haut", down: "Bas", left: "Gauche", right: "Droite", del: "Effacer", confirm: "Valider",
+    kp_hint: "Tapez un numéro de chaîne", kp_sending: "Envoi des touches…", kp_unknown: "Chaîne inconnue",
+    empty_fav: "Aucun favori. Touchez l'étoile d'une chaîne pour l'ajouter.", empty_recent: "Aucune chaîne récente.", empty_search: "Aucune chaîne ne correspond.", favorite: "Favori",
+    description: "Contrôle du décodeur TV UHD Orange : chaînes, programme en cours, télécommande et pavé numérique.",
+  },
+  de: {
+    back: "Zurück", menu: "Menü", guide: "TV-Guide", vod: "VOD", rewind: "Zurückspulen", play_pause: "Wiedergabe / Pause", forward: "Vorspulen", record: "Aufnehmen",
+    opt_none: "Keines", channels: "Sender", remote: "Fernbedienung", keypad: "Ziffernblock", grid: "Raster", list: "Liste",
+    f_entity: "Livebox-Mediaplayer", f_remote_entity: "Fernbedienung (automatisch erkannt, wenn leer)", f_name: "Name",
+    f_default_panel: "Standardmäßig geöffnetes Panel", f_channel_layout: "Senderansicht", f_list_height: "Maximale Listenhöhe",
+    f_logo_template: "URL-Vorlage für Logos ({slug}, {name}, {number})", f_show_artwork: "Sendungsbild", f_show_progress: "Fortschrittsbalken",
+    f_show_volume: "Lautstärkeregler", f_show_remote: "Schaltfläche Fernbedienung", f_show_keypad: "Schaltfläche Ziffernblock", f_hide_guide: "„GUIDE TV“ ausblenden",
+    f_close_on_select: "Liste nach Auswahl schließen", f_power_on_delay: "Verzögerung vor dem Umschalten nach dem Einschalten",
+    f_builtin_logos: "Integrierte Senderlogos", f_logo_path: "Ordner der integrierten Logos (leer = logos/ neben der Karte)",
+    err_entity: 'Bitte "entity" festlegen (den media_player der Livebox).', err_domain: '"entity" muss eine media_player-Entität sein.', not_found: "Entität nicht gefunden: {entity}",
+    st_powering: "Wird eingeschaltet…", st_changing: "Sender wird gewechselt…", st_live: "Live", st_paused: "Pausiert", st_on: "Eingeschaltet",
+    more_info: "Weitere Informationen", turn_on: "Einschalten", turn_off: "Ausschalten",
+    unreachable: "Receiver nicht erreichbar", box_standby: "Receiver im Standby", standby: "Standby",
+    prev: "Vorheriger Sender", next: "Nächster Sender", play: "Wiedergabe", pause: "Pause", vol_down: "Lautstärke -", vol_up: "Lautstärke +", mute: "Stummschalten", unmute: "Ton einschalten",
+    choose: "Sender wählen", choose_standby: "Sender wählen (schaltet den Receiver ein)", standby_hint: "Die Wahl eines Senders schaltet den Receiver ein.",
+    tab_all: "Alle", tab_fav: "Favoriten", tab_recent: "Zuletzt", search: "Sender oder Nummer suchen", clear: "Löschen",
+    up: "Hoch", down: "Runter", left: "Links", right: "Rechts", del: "Löschen", confirm: "Bestätigen",
+    kp_hint: "Sendernummer eingeben", kp_sending: "Tasten werden gesendet…", kp_unknown: "Unbekannter Sender",
+    empty_fav: "Keine Favoriten. Tippe auf den Stern eines Senders, um ihn hinzuzufügen.", empty_recent: "Keine zuletzt gesehenen Sender.", empty_search: "Kein passender Sender.", favorite: "Favorit",
+    description: "Steuerung des Orange TV-UHD-Receivers: Sender, aktuelle Sendung, Fernbedienung und Ziffernblock.",
+  },
+  es: {
+    back: "Atrás", menu: "Menú", guide: "Guía", vod: "VOD", rewind: "Retroceder", play_pause: "Reproducir / pausa", forward: "Avanzar", record: "Grabar",
+    opt_none: "Ninguno", channels: "Canales", remote: "Mando", keypad: "Teclado numérico", grid: "Cuadrícula", list: "Lista",
+    f_entity: "Reproductor multimedia Livebox", f_remote_entity: "Mando (detectado automáticamente si está vacío)", f_name: "Nombre",
+    f_default_panel: "Panel abierto por defecto", f_channel_layout: "Vista de canales", f_list_height: "Altura máx. de la lista",
+    f_logo_template: "Plantilla de URL de logos ({slug}, {name}, {number})", f_show_artwork: "Imagen del programa", f_show_progress: "Barra de progreso",
+    f_show_volume: "Controles de volumen", f_show_remote: "Botón del mando", f_show_keypad: "Botón del teclado numérico", f_hide_guide: "Ocultar «GUIDE TV»",
+    f_close_on_select: "Cerrar la lista tras seleccionar", f_power_on_delay: "Retardo antes de cambiar de canal tras encender",
+    f_builtin_logos: "Logos de canales integrados", f_logo_path: "Carpeta de logos integrados (vacío = logos/ junto a la tarjeta)",
+    err_entity: 'Define "entity" (el media_player del Livebox).', err_domain: '"entity" debe ser una entidad media_player.', not_found: "Entidad no encontrada: {entity}",
+    st_powering: "Encendiendo…", st_changing: "Cambiando de canal…", st_live: "En directo", st_paused: "En pausa", st_on: "Encendido",
+    more_info: "Más información", turn_on: "Encender", turn_off: "Apagar",
+    unreachable: "Descodificador inaccesible", box_standby: "Descodificador en espera", standby: "En espera",
+    prev: "Canal anterior", next: "Canal siguiente", play: "Reproducir", pause: "Pausa", vol_down: "Volumen -", vol_up: "Volumen +", mute: "Silenciar", unmute: "Activar sonido",
+    choose: "Elegir un canal", choose_standby: "Elegir un canal (enciende el descodificador)", standby_hint: "Elegir un canal enciende el descodificador.",
+    tab_all: "Todos", tab_fav: "Favoritos", tab_recent: "Recientes", search: "Buscar un canal o número", clear: "Borrar",
+    up: "Arriba", down: "Abajo", left: "Izquierda", right: "Derecha", del: "Borrar", confirm: "Confirmar",
+    kp_hint: "Escribe un número de canal", kp_sending: "Enviando teclas…", kp_unknown: "Canal desconocido",
+    empty_fav: "No hay favoritos. Toca la estrella de un canal para añadirlo.", empty_recent: "No hay canales recientes.", empty_search: "Ningún canal coincide.", favorite: "Favorito",
+    description: "Control del descodificador TV UHD de Orange: canales, programa actual, mando y teclado numérico.",
+  },
+  it: {
+    back: "Indietro", menu: "Menu", guide: "Guida", vod: "VOD", rewind: "Riavvolgi", play_pause: "Riproduci / pausa", forward: "Avanti veloce", record: "Registra",
+    opt_none: "Nessuno", channels: "Canali", remote: "Telecomando", keypad: "Tastierino numerico", grid: "Griglia", list: "Elenco",
+    f_entity: "Lettore multimediale Livebox", f_remote_entity: "Telecomando (rilevato automaticamente se vuoto)", f_name: "Nome",
+    f_default_panel: "Pannello aperto per impostazione predefinita", f_channel_layout: "Visualizzazione dei canali", f_list_height: "Altezza massima dell'elenco",
+    f_logo_template: "Modello URL dei loghi ({slug}, {name}, {number})", f_show_artwork: "Immagine del programma", f_show_progress: "Barra di avanzamento",
+    f_show_volume: "Controlli del volume", f_show_remote: "Pulsante telecomando", f_show_keypad: "Pulsante tastierino numerico", f_hide_guide: "Nascondi «GUIDE TV»",
+    f_close_on_select: "Chiudi l'elenco dopo la selezione", f_power_on_delay: "Ritardo prima di cambiare canale dopo l'accensione",
+    f_builtin_logos: "Loghi dei canali integrati", f_logo_path: "Cartella dei loghi integrati (vuoto = logos/ accanto alla scheda)",
+    err_entity: 'Definisci "entity" (il media_player del Livebox).', err_domain: '"entity" deve essere un\'entità media_player.', not_found: "Entità non trovata: {entity}",
+    st_powering: "Accensione…", st_changing: "Cambio canale…", st_live: "In diretta", st_paused: "In pausa", st_on: "Acceso",
+    more_info: "Altre informazioni", turn_on: "Accendi", turn_off: "Spegni",
+    unreachable: "Decoder non raggiungibile", box_standby: "Decoder in standby", standby: "In standby",
+    prev: "Canale precedente", next: "Canale successivo", play: "Riproduci", pause: "Pausa", vol_down: "Volume -", vol_up: "Volume +", mute: "Disattiva audio", unmute: "Riattiva audio",
+    choose: "Scegli un canale", choose_standby: "Scegli un canale (accende il decoder)", standby_hint: "Scegliere un canale accende il decoder.",
+    tab_all: "Tutti", tab_fav: "Preferiti", tab_recent: "Recenti", search: "Cerca un canale o un numero", clear: "Cancella",
+    up: "Su", down: "Giù", left: "Sinistra", right: "Destra", del: "Cancella", confirm: "Conferma",
+    kp_hint: "Digita un numero di canale", kp_sending: "Invio dei tasti…", kp_unknown: "Canale sconosciuto",
+    empty_fav: "Nessun preferito. Tocca la stella di un canale per aggiungerlo.", empty_recent: "Nessun canale recente.", empty_search: "Nessun canale corrispondente.", favorite: "Preferito",
+    description: "Controllo del decoder TV UHD di Orange: canali, programma in corso, telecomando e tastierino numerico.",
+  },
+  nl: {
+    back: "Terug", menu: "Menu", guide: "Gids", vod: "VOD", rewind: "Terugspoelen", play_pause: "Afspelen / pauze", forward: "Vooruitspoelen", record: "Opnemen",
+    opt_none: "Geen", channels: "Zenders", remote: "Afstandsbediening", keypad: "Cijfertoetsen", grid: "Raster", list: "Lijst",
+    f_entity: "Livebox-mediaspeler", f_remote_entity: "Afstandsbediening (automatisch gedetecteerd indien leeg)", f_name: "Naam",
+    f_default_panel: "Standaard geopend paneel", f_channel_layout: "Zenderweergave", f_list_height: "Maximale hoogte van de lijst",
+    f_logo_template: "URL-sjabloon voor logo's ({slug}, {name}, {number})", f_show_artwork: "Programma-afbeelding", f_show_progress: "Voortgangsbalk",
+    f_show_volume: "Volumeknoppen", f_show_remote: "Knop afstandsbediening", f_show_keypad: "Knop cijfertoetsen", f_hide_guide: "„GUIDE TV” verbergen",
+    f_close_on_select: "Lijst sluiten na selectie", f_power_on_delay: "Vertraging vóór zenderwissel na inschakelen",
+    f_builtin_logos: "Ingebouwde zenderlogo's", f_logo_path: "Map met ingebouwde logo's (leeg = logos/ naast de kaart)",
+    err_entity: 'Stel "entity" in (de media_player van de Livebox).', err_domain: '"entity" moet een media_player-entiteit zijn.', not_found: "Entiteit niet gevonden: {entity}",
+    st_powering: "Inschakelen…", st_changing: "Zender wisselen…", st_live: "Live", st_paused: "Gepauzeerd", st_on: "Aan",
+    more_info: "Meer informatie", turn_on: "Inschakelen", turn_off: "Uitschakelen",
+    unreachable: "Decoder onbereikbaar", box_standby: "Decoder in stand-by", standby: "Stand-by",
+    prev: "Vorige zender", next: "Volgende zender", play: "Afspelen", pause: "Pauze", vol_down: "Volume -", vol_up: "Volume +", mute: "Dempen", unmute: "Dempen opheffen",
+    choose: "Kies een zender", choose_standby: "Kies een zender (schakelt de decoder in)", standby_hint: "Een zender kiezen schakelt de decoder in.",
+    tab_all: "Alle", tab_fav: "Favorieten", tab_recent: "Recent", search: "Zoek een zender of nummer", clear: "Wissen",
+    up: "Omhoog", down: "Omlaag", left: "Links", right: "Rechts", del: "Wissen", confirm: "Bevestigen",
+    kp_hint: "Typ een zendernummer", kp_sending: "Toetsen versturen…", kp_unknown: "Onbekende zender",
+    empty_fav: "Geen favorieten. Tik op de ster van een zender om hem toe te voegen.", empty_recent: "Geen recente zenders.", empty_search: "Geen zender gevonden.", favorite: "Favoriet",
+    description: "Bediening van de Orange TV UHD-decoder: zenders, huidig programma, afstandsbediening en cijfertoetsen.",
+  },
+  pl: {
+    back: "Wstecz", menu: "Menu", guide: "Przewodnik", vod: "VOD", rewind: "Przewiń do tyłu", play_pause: "Odtwórz / pauza", forward: "Przewiń do przodu", record: "Nagraj",
+    opt_none: "Brak", channels: "Kanały", remote: "Pilot", keypad: "Klawiatura numeryczna", grid: "Siatka", list: "Lista",
+    f_entity: "Odtwarzacz multimedialny Livebox", f_remote_entity: "Pilot (wykrywany automatycznie, jeśli puste)", f_name: "Nazwa",
+    f_default_panel: "Panel otwarty domyślnie", f_channel_layout: "Widok kanałów", f_list_height: "Maks. wysokość listy",
+    f_logo_template: "Szablon URL logo ({slug}, {name}, {number})", f_show_artwork: "Grafika programu", f_show_progress: "Pasek postępu",
+    f_show_volume: "Regulacja głośności", f_show_remote: "Przycisk pilota", f_show_keypad: "Przycisk klawiatury numerycznej", f_hide_guide: "Ukryj „GUIDE TV”",
+    f_close_on_select: "Zamknij listę po wyborze", f_power_on_delay: "Opóźnienie zmiany kanału po włączeniu",
+    f_builtin_logos: "Wbudowane logo kanałów", f_logo_path: "Folder wbudowanych logo (puste = logos/ obok karty)",
+    err_entity: 'Ustaw "entity" (media_player dekodera Livebox).', err_domain: '"entity" musi być encją media_player.', not_found: "Nie znaleziono encji: {entity}",
+    st_powering: "Włączanie…", st_changing: "Zmiana kanału…", st_live: "Na żywo", st_paused: "Wstrzymano", st_on: "Włączony",
+    more_info: "Więcej informacji", turn_on: "Włącz", turn_off: "Wyłącz",
+    unreachable: "Dekoder nieosiągalny", box_standby: "Dekoder w trybie czuwania", standby: "Czuwanie",
+    prev: "Poprzedni kanał", next: "Następny kanał", play: "Odtwórz", pause: "Pauza", vol_down: "Głośność -", vol_up: "Głośność +", mute: "Wycisz", unmute: "Wyłącz wyciszenie",
+    choose: "Wybierz kanał", choose_standby: "Wybierz kanał (włącza dekoder)", standby_hint: "Wybranie kanału włącza dekoder.",
+    tab_all: "Wszystkie", tab_fav: "Ulubione", tab_recent: "Ostatnie", search: "Szukaj kanału lub numeru", clear: "Wyczyść",
+    up: "W górę", down: "W dół", left: "W lewo", right: "W prawo", del: "Usuń", confirm: "Zatwierdź",
+    kp_hint: "Wpisz numer kanału", kp_sending: "Wysyłanie klawiszy…", kp_unknown: "Nieznany kanał",
+    empty_fav: "Brak ulubionych. Dotknij gwiazdki kanału, aby go dodać.", empty_recent: "Brak ostatnich kanałów.", empty_search: "Brak pasujących kanałów.", favorite: "Ulubiony",
+    description: "Sterowanie dekoderem Orange TV UHD: kanały, bieżący program, pilot i klawiatura numeryczna.",
+  },
+  pt: {
+    back: "Voltar", menu: "Menu", guide: "Guia", vod: "VOD", rewind: "Retroceder", play_pause: "Reproduzir / pausa", forward: "Avançar", record: "Gravar",
+    opt_none: "Nenhum", channels: "Canais", remote: "Comando", keypad: "Teclado numérico", grid: "Grelha", list: "Lista",
+    f_entity: "Leitor multimédia Livebox", f_remote_entity: "Comando (detetado automaticamente se vazio)", f_name: "Nome",
+    f_default_panel: "Painel aberto por predefinição", f_channel_layout: "Apresentação dos canais", f_list_height: "Altura máx. da lista",
+    f_logo_template: "Modelo de URL dos logótipos ({slug}, {name}, {number})", f_show_artwork: "Imagem do programa", f_show_progress: "Barra de progresso",
+    f_show_volume: "Controlos de volume", f_show_remote: "Botão do comando", f_show_keypad: "Botão do teclado numérico", f_hide_guide: "Ocultar «GUIDE TV»",
+    f_close_on_select: "Fechar a lista após selecionar", f_power_on_delay: "Atraso antes de mudar de canal após ligar",
+    f_builtin_logos: "Logótipos de canais integrados", f_logo_path: "Pasta dos logótipos integrados (vazio = logos/ junto ao cartão)",
+    err_entity: 'Defina "entity" (o media_player da Livebox).', err_domain: '"entity" tem de ser uma entidade media_player.', not_found: "Entidade não encontrada: {entity}",
+    st_powering: "A ligar…", st_changing: "A mudar de canal…", st_live: "Em direto", st_paused: "Em pausa", st_on: "Ligado",
+    more_info: "Mais informações", turn_on: "Ligar", turn_off: "Desligar",
+    unreachable: "Box inacessível", box_standby: "Box em espera", standby: "Em espera",
+    prev: "Canal anterior", next: "Canal seguinte", play: "Reproduzir", pause: "Pausa", vol_down: "Volume -", vol_up: "Volume +", mute: "Silenciar", unmute: "Ativar som",
+    choose: "Escolher um canal", choose_standby: "Escolher um canal (liga a box)", standby_hint: "Escolher um canal liga a box.",
+    tab_all: "Todos", tab_fav: "Favoritos", tab_recent: "Recentes", search: "Procurar um canal ou número", clear: "Limpar",
+    up: "Cima", down: "Baixo", left: "Esquerda", right: "Direita", del: "Apagar", confirm: "Confirmar",
+    kp_hint: "Escreva um número de canal", kp_sending: "A enviar teclas…", kp_unknown: "Canal desconhecido",
+    empty_fav: "Sem favoritos. Toque na estrela de um canal para o adicionar.", empty_recent: "Sem canais recentes.", empty_search: "Nenhum canal corresponde.", favorite: "Favorito",
+    description: "Controlo da box TV UHD da Orange: canais, programa atual, comando e teclado numérico.",
+  },
+  "pt-BR": {
+    back: "Voltar", menu: "Menu", guide: "Guia", vod: "VOD", rewind: "Retroceder", play_pause: "Reproduzir / pausar", forward: "Avançar", record: "Gravar",
+    opt_none: "Nenhum", channels: "Canais", remote: "Controle remoto", keypad: "Teclado numérico", grid: "Grade", list: "Lista",
+    f_entity: "Reprodutor de mídia Livebox", f_remote_entity: "Controle remoto (detectado automaticamente se vazio)", f_name: "Nome",
+    f_default_panel: "Painel aberto por padrão", f_channel_layout: "Exibição dos canais", f_list_height: "Altura máx. da lista",
+    f_logo_template: "Modelo de URL dos logos ({slug}, {name}, {number})", f_show_artwork: "Imagem do programa", f_show_progress: "Barra de progresso",
+    f_show_volume: "Controles de volume", f_show_remote: "Botão do controle remoto", f_show_keypad: "Botão do teclado numérico", f_hide_guide: "Ocultar “GUIDE TV”",
+    f_close_on_select: "Fechar a lista após selecionar", f_power_on_delay: "Atraso antes de trocar de canal após ligar",
+    f_builtin_logos: "Logos de canais integrados", f_logo_path: "Pasta dos logos integrados (vazio = logos/ ao lado do cartão)",
+    err_entity: 'Defina "entity" (o media_player da Livebox).', err_domain: '"entity" deve ser uma entidade media_player.', not_found: "Entidade não encontrada: {entity}",
+    st_powering: "Ligando…", st_changing: "Trocando de canal…", st_live: "Ao vivo", st_paused: "Pausado", st_on: "Ligado",
+    more_info: "Mais informações", turn_on: "Ligar", turn_off: "Desligar",
+    unreachable: "Decodificador inacessível", box_standby: "Decodificador em espera", standby: "Em espera",
+    prev: "Canal anterior", next: "Próximo canal", play: "Reproduzir", pause: "Pausar", vol_down: "Volume -", vol_up: "Volume +", mute: "Silenciar", unmute: "Ativar som",
+    choose: "Escolher um canal", choose_standby: "Escolher um canal (liga o decodificador)", standby_hint: "Escolher um canal liga o decodificador.",
+    tab_all: "Todos", tab_fav: "Favoritos", tab_recent: "Recentes", search: "Buscar um canal ou número", clear: "Limpar",
+    up: "Cima", down: "Baixo", left: "Esquerda", right: "Direita", del: "Apagar", confirm: "Confirmar",
+    kp_hint: "Digite o número de um canal", kp_sending: "Enviando teclas…", kp_unknown: "Canal desconhecido",
+    empty_fav: "Nenhum favorito. Toque na estrela de um canal para adicioná-lo.", empty_recent: "Nenhum canal recente.", empty_search: "Nenhum canal encontrado.", favorite: "Favorito",
+    description: "Controle do decodificador TV UHD da Orange: canais, programa atual, controle remoto e teclado numérico.",
+  },
+  sv: {
+    back: "Tillbaka", menu: "Meny", guide: "Guide", vod: "VOD", rewind: "Spola bakåt", play_pause: "Spela / pausa", forward: "Spola framåt", record: "Spela in",
+    opt_none: "Ingen", channels: "Kanaler", remote: "Fjärrkontroll", keypad: "Sifferknappar", grid: "Rutnät", list: "Lista",
+    f_entity: "Livebox-mediaspelare", f_remote_entity: "Fjärrkontroll (identifieras automatiskt om tom)", f_name: "Namn",
+    f_default_panel: "Panel som öppnas som standard", f_channel_layout: "Kanalvisning", f_list_height: "Maximal listhöjd",
+    f_logo_template: "URL-mall för logotyper ({slug}, {name}, {number})", f_show_artwork: "Programbild", f_show_progress: "Förloppsindikator",
+    f_show_volume: "Volymkontroller", f_show_remote: "Knapp för fjärrkontroll", f_show_keypad: "Knapp för sifferknappar", f_hide_guide: "Dölj ”GUIDE TV”",
+    f_close_on_select: "Stäng listan efter val", f_power_on_delay: "Fördröjning före kanalbyte efter påslagning",
+    f_builtin_logos: "Inbyggda kanallogotyper", f_logo_path: "Mapp för inbyggda logotyper (tom = logos/ bredvid kortet)",
+    err_entity: 'Ange "entity" (Liveboxens media_player).', err_domain: '"entity" måste vara en media_player-entitet.', not_found: "Entiteten hittades inte: {entity}",
+    st_powering: "Slås på…", st_changing: "Byter kanal…", st_live: "Direkt", st_paused: "Pausad", st_on: "På",
+    more_info: "Mer information", turn_on: "Slå på", turn_off: "Stäng av",
+    unreachable: "Digitalboxen kan inte nås", box_standby: "Digitalboxen i viloläge", standby: "Viloläge",
+    prev: "Föregående kanal", next: "Nästa kanal", play: "Spela", pause: "Pausa", vol_down: "Volym -", vol_up: "Volym +", mute: "Ljud av", unmute: "Ljud på",
+    choose: "Välj en kanal", choose_standby: "Välj en kanal (slår på digitalboxen)", standby_hint: "Att välja en kanal slår på digitalboxen.",
+    tab_all: "Alla", tab_fav: "Favoriter", tab_recent: "Senaste", search: "Sök kanal eller nummer", clear: "Rensa",
+    up: "Upp", down: "Ner", left: "Vänster", right: "Höger", del: "Radera", confirm: "Bekräfta",
+    kp_hint: "Skriv ett kanalnummer", kp_sending: "Skickar knapptryck…", kp_unknown: "Okänd kanal",
+    empty_fav: "Inga favoriter. Tryck på en kanals stjärna för att lägga till den.", empty_recent: "Inga senaste kanaler.", empty_search: "Ingen kanal matchar.", favorite: "Favorit",
+    description: "Styrning av Orange TV UHD-digitalbox: kanaler, aktuellt program, fjärrkontroll och sifferknappar.",
+  },
+  da: {
+    back: "Tilbage", menu: "Menu", guide: "Guide", vod: "VOD", rewind: "Spol tilbage", play_pause: "Afspil / pause", forward: "Spol frem", record: "Optag",
+    opt_none: "Ingen", channels: "Kanaler", remote: "Fjernbetjening", keypad: "Taltastatur", grid: "Gitter", list: "Liste",
+    f_entity: "Livebox-medieafspiller", f_remote_entity: "Fjernbetjening (registreres automatisk, hvis tom)", f_name: "Navn",
+    f_default_panel: "Panel, der åbnes som standard", f_channel_layout: "Kanalvisning", f_list_height: "Maksimal listehøjde",
+    f_logo_template: "URL-skabelon til logoer ({slug}, {name}, {number})", f_show_artwork: "Programbillede", f_show_progress: "Statuslinje",
+    f_show_volume: "Lydstyrkeknapper", f_show_remote: "Knap til fjernbetjening", f_show_keypad: "Knap til taltastatur", f_hide_guide: "Skjul »GUIDE TV«",
+    f_close_on_select: "Luk listen efter valg", f_power_on_delay: "Forsinkelse før kanalskift efter tænding",
+    f_builtin_logos: "Indbyggede kanallogoer", f_logo_path: "Mappe med indbyggede logoer (tom = logos/ ved siden af kortet)",
+    err_entity: 'Angiv "entity" (Liveboxens media_player).', err_domain: '"entity" skal være en media_player-entitet.', not_found: "Entitet ikke fundet: {entity}",
+    st_powering: "Tænder…", st_changing: "Skifter kanal…", st_live: "Direkte", st_paused: "Sat på pause", st_on: "Tændt",
+    more_info: "Flere oplysninger", turn_on: "Tænd", turn_off: "Sluk",
+    unreachable: "Tv-boksen kan ikke nås", box_standby: "Tv-boksen er på standby", standby: "Standby",
+    prev: "Forrige kanal", next: "Næste kanal", play: "Afspil", pause: "Pause", vol_down: "Lydstyrke -", vol_up: "Lydstyrke +", mute: "Slå lyd fra", unmute: "Slå lyd til",
+    choose: "Vælg en kanal", choose_standby: "Vælg en kanal (tænder tv-boksen)", standby_hint: "Når du vælger en kanal, tændes tv-boksen.",
+    tab_all: "Alle", tab_fav: "Favoritter", tab_recent: "Seneste", search: "Søg efter kanal eller nummer", clear: "Ryd",
+    up: "Op", down: "Ned", left: "Venstre", right: "Højre", del: "Slet", confirm: "Bekræft",
+    kp_hint: "Indtast et kanalnummer", kp_sending: "Sender taster…", kp_unknown: "Ukendt kanal",
+    empty_fav: "Ingen favoritter. Tryk på en kanals stjerne for at tilføje den.", empty_recent: "Ingen seneste kanaler.", empty_search: "Ingen kanaler matcher.", favorite: "Favorit",
+    description: "Styring af Orange TV UHD-boksen: kanaler, aktuelt program, fjernbetjening og taltastatur.",
+  },
+  nb: {
+    back: "Tilbake", menu: "Meny", guide: "Guide", vod: "VOD", rewind: "Spol tilbake", play_pause: "Spill av / pause", forward: "Spol fremover", record: "Ta opp",
+    opt_none: "Ingen", channels: "Kanaler", remote: "Fjernkontroll", keypad: "Talltastatur", grid: "Rutenett", list: "Liste",
+    f_entity: "Livebox-mediespiller", f_remote_entity: "Fjernkontroll (oppdages automatisk hvis tom)", f_name: "Navn",
+    f_default_panel: "Panel som åpnes som standard", f_channel_layout: "Kanalvisning", f_list_height: "Maksimal listehøyde",
+    f_logo_template: "URL-mal for logoer ({slug}, {name}, {number})", f_show_artwork: "Programbilde", f_show_progress: "Fremdriftslinje",
+    f_show_volume: "Volumkontroller", f_show_remote: "Knapp for fjernkontroll", f_show_keypad: "Knapp for talltastatur", f_hide_guide: "Skjul «GUIDE TV»",
+    f_close_on_select: "Lukk listen etter valg", f_power_on_delay: "Forsinkelse før kanalbytte etter påslåing",
+    f_builtin_logos: "Innebygde kanallogoer", f_logo_path: "Mappe med innebygde logoer (tom = logos/ ved siden av kortet)",
+    err_entity: 'Angi "entity" (Liveboxens media_player).', err_domain: '"entity" må være en media_player-entitet.', not_found: "Fant ikke entiteten: {entity}",
+    st_powering: "Slås på…", st_changing: "Bytter kanal…", st_live: "Direkte", st_paused: "Pauset", st_on: "På",
+    more_info: "Mer informasjon", turn_on: "Slå på", turn_off: "Slå av",
+    unreachable: "TV-dekoderen kan ikke nås", box_standby: "TV-dekoderen er i hvilemodus", standby: "Hvilemodus",
+    prev: "Forrige kanal", next: "Neste kanal", play: "Spill av", pause: "Pause", vol_down: "Volum -", vol_up: "Volum +", mute: "Demp", unmute: "Opphev demping",
+    choose: "Velg en kanal", choose_standby: "Velg en kanal (slår på TV-dekoderen)", standby_hint: "Når du velger en kanal, slås TV-dekoderen på.",
+    tab_all: "Alle", tab_fav: "Favoritter", tab_recent: "Nylige", search: "Søk etter kanal eller nummer", clear: "Tøm",
+    up: "Opp", down: "Ned", left: "Venstre", right: "Høyre", del: "Slett", confirm: "Bekreft",
+    kp_hint: "Skriv inn et kanalnummer", kp_sending: "Sender tastetrykk…", kp_unknown: "Ukjent kanal",
+    empty_fav: "Ingen favoritter. Trykk på stjernen til en kanal for å legge den til.", empty_recent: "Ingen nylige kanaler.", empty_search: "Ingen kanaler samsvarer.", favorite: "Favoritt",
+    description: "Styring av Orange TV UHD-dekoderen: kanaler, gjeldende program, fjernkontroll og talltastatur.",
+  },
+  cs: {
+    back: "Zpět", menu: "Menu", guide: "Průvodce", vod: "VOD", rewind: "Přetočit zpět", play_pause: "Přehrát / pozastavit", forward: "Přetočit vpřed", record: "Nahrát",
+    opt_none: "Žádný", channels: "Kanály", remote: "Dálkový ovladač", keypad: "Číselná klávesnice", grid: "Mřížka", list: "Seznam",
+    f_entity: "Přehrávač médií Livebox", f_remote_entity: "Dálkový ovladač (pokud je prázdné, rozpozná se automaticky)", f_name: "Název",
+    f_default_panel: "Výchozí otevřený panel", f_channel_layout: "Zobrazení kanálů", f_list_height: "Max. výška seznamu",
+    f_logo_template: "Šablona URL log ({slug}, {name}, {number})", f_show_artwork: "Obrázek pořadu", f_show_progress: "Ukazatel průběhu",
+    f_show_volume: "Ovládání hlasitosti", f_show_remote: "Tlačítko dálkového ovladače", f_show_keypad: "Tlačítko číselné klávesnice", f_hide_guide: "Skrýt „GUIDE TV“",
+    f_close_on_select: "Po výběru zavřít seznam", f_power_on_delay: "Prodleva před přepnutím kanálu po zapnutí",
+    f_builtin_logos: "Vestavěná loga kanálů", f_logo_path: "Složka vestavěných log (prázdné = logos/ vedle karty)",
+    err_entity: 'Nastavte "entity" (media_player Livebox).', err_domain: '"entity" musí být entita media_player.', not_found: "Entita nenalezena: {entity}",
+    st_powering: "Zapínání…", st_changing: "Přepínání kanálu…", st_live: "Živě", st_paused: "Pozastaveno", st_on: "Zapnuto",
+    more_info: "Další informace", turn_on: "Zapnout", turn_off: "Vypnout",
+    unreachable: "Set-top box je nedostupný", box_standby: "Set-top box v pohotovostním režimu", standby: "Pohotovostní režim",
+    prev: "Předchozí kanál", next: "Další kanál", play: "Přehrát", pause: "Pozastavit", vol_down: "Hlasitost -", vol_up: "Hlasitost +", mute: "Ztlumit", unmute: "Zrušit ztlumení",
+    choose: "Vybrat kanál", choose_standby: "Vybrat kanál (zapne set-top box)", standby_hint: "Výběrem kanálu se set-top box zapne.",
+    tab_all: "Vše", tab_fav: "Oblíbené", tab_recent: "Nedávné", search: "Hledat kanál nebo číslo", clear: "Vymazat",
+    up: "Nahoru", down: "Dolů", left: "Vlevo", right: "Vpravo", del: "Smazat", confirm: "Potvrdit",
+    kp_hint: "Zadejte číslo kanálu", kp_sending: "Odesílání kláves…", kp_unknown: "Neznámý kanál",
+    empty_fav: "Žádné oblíbené. Klepnutím na hvězdičku kanál přidáte.", empty_recent: "Žádné nedávné kanály.", empty_search: "Žádný kanál neodpovídá.", favorite: "Oblíbený",
+    description: "Ovládání set-top boxu Orange TV UHD: kanály, aktuální pořad, dálkový ovladač a číselná klávesnice.",
+  },
+  ru: {
+    back: "Назад", menu: "Меню", guide: "Телегид", vod: "VOD", rewind: "Перемотка назад", play_pause: "Воспроизведение / пауза", forward: "Перемотка вперёд", record: "Запись",
+    opt_none: "Нет", channels: "Каналы", remote: "Пульт", keypad: "Цифровая клавиатура", grid: "Сетка", list: "Список",
+    f_entity: "Медиаплеер Livebox", f_remote_entity: "Пульт (определяется автоматически, если не указан)", f_name: "Название",
+    f_default_panel: "Панель, открытая по умолчанию", f_channel_layout: "Отображение каналов", f_list_height: "Макс. высота списка",
+    f_logo_template: "Шаблон URL логотипов ({slug}, {name}, {number})", f_show_artwork: "Изображение передачи", f_show_progress: "Индикатор прогресса",
+    f_show_volume: "Управление громкостью", f_show_remote: "Кнопка пульта", f_show_keypad: "Кнопка цифровой клавиатуры", f_hide_guide: "Скрыть «GUIDE TV»",
+    f_close_on_select: "Закрывать список после выбора", f_power_on_delay: "Задержка переключения канала после включения",
+    f_builtin_logos: "Встроенные логотипы каналов", f_logo_path: "Папка встроенных логотипов (пусто = logos/ рядом с карточкой)",
+    err_entity: 'Укажите "entity" (media_player приставки Livebox).', err_domain: '"entity" должен быть объектом media_player.', not_found: "Объект не найден: {entity}",
+    st_powering: "Включение…", st_changing: "Переключение канала…", st_live: "В эфире", st_paused: "Пауза", st_on: "Включено",
+    more_info: "Подробнее", turn_on: "Включить", turn_off: "Выключить",
+    unreachable: "Приставка недоступна", box_standby: "Приставка в режиме ожидания", standby: "Режим ожидания",
+    prev: "Предыдущий канал", next: "Следующий канал", play: "Воспроизвести", pause: "Пауза", vol_down: "Громкость -", vol_up: "Громкость +", mute: "Выключить звук", unmute: "Включить звук",
+    choose: "Выбрать канал", choose_standby: "Выбрать канал (включает приставку)", standby_hint: "Выбор канала включает приставку.",
+    tab_all: "Все", tab_fav: "Избранное", tab_recent: "Недавние", search: "Поиск канала или номера", clear: "Очистить",
+    up: "Вверх", down: "Вниз", left: "Влево", right: "Вправо", del: "Удалить", confirm: "Подтвердить",
+    kp_hint: "Введите номер канала", kp_sending: "Отправка нажатий…", kp_unknown: "Неизвестный канал",
+    empty_fav: "Нет избранного. Нажмите на звёздочку канала, чтобы добавить его.", empty_recent: "Нет недавних каналов.", empty_search: "Каналы не найдены.", favorite: "Избранное",
+    description: "Управление приставкой Orange TV UHD: каналы, текущая передача, пульт и цифровая клавиатура.",
+  },
+  uk: {
+    back: "Назад", menu: "Меню", guide: "Телегід", vod: "VOD", rewind: "Перемотування назад", play_pause: "Відтворення / пауза", forward: "Перемотування вперед", record: "Запис",
+    opt_none: "Немає", channels: "Канали", remote: "Пульт", keypad: "Цифрова клавіатура", grid: "Сітка", list: "Список",
+    f_entity: "Медіаплеєр Livebox", f_remote_entity: "Пульт (визначається автоматично, якщо не вказано)", f_name: "Назва",
+    f_default_panel: "Панель, відкрита за замовчуванням", f_channel_layout: "Відображення каналів", f_list_height: "Макс. висота списку",
+    f_logo_template: "Шаблон URL логотипів ({slug}, {name}, {number})", f_show_artwork: "Зображення передачі", f_show_progress: "Індикатор прогресу",
+    f_show_volume: "Керування гучністю", f_show_remote: "Кнопка пульта", f_show_keypad: "Кнопка цифрової клавіатури", f_hide_guide: "Приховати «GUIDE TV»",
+    f_close_on_select: "Закривати список після вибору", f_power_on_delay: "Затримка перемикання каналу після ввімкнення",
+    f_builtin_logos: "Вбудовані логотипи каналів", f_logo_path: "Тека вбудованих логотипів (порожньо = logos/ поруч із карткою)",
+    err_entity: 'Укажіть "entity" (media_player приставки Livebox).', err_domain: '"entity" має бути сутністю media_player.', not_found: "Сутність не знайдено: {entity}",
+    st_powering: "Увімкнення…", st_changing: "Перемикання каналу…", st_live: "Наживо", st_paused: "Пауза", st_on: "Увімкнено",
+    more_info: "Докладніше", turn_on: "Увімкнути", turn_off: "Вимкнути",
+    unreachable: "Приставка недоступна", box_standby: "Приставка в режимі очікування", standby: "Режим очікування",
+    prev: "Попередній канал", next: "Наступний канал", play: "Відтворити", pause: "Пауза", vol_down: "Гучність -", vol_up: "Гучність +", mute: "Вимкнути звук", unmute: "Увімкнути звук",
+    choose: "Вибрати канал", choose_standby: "Вибрати канал (вмикає приставку)", standby_hint: "Вибір каналу вмикає приставку.",
+    tab_all: "Усі", tab_fav: "Обране", tab_recent: "Нещодавні", search: "Пошук каналу або номера", clear: "Очистити",
+    up: "Вгору", down: "Вниз", left: "Ліворуч", right: "Праворуч", del: "Видалити", confirm: "Підтвердити",
+    kp_hint: "Введіть номер каналу", kp_sending: "Надсилання натискань…", kp_unknown: "Невідомий канал",
+    empty_fav: "Немає обраного. Торкніться зірочки каналу, щоб додати його.", empty_recent: "Немає нещодавніх каналів.", empty_search: "Каналів не знайдено.", favorite: "Обране",
+    description: "Керування приставкою Orange TV UHD: канали, поточна передача, пульт і цифрова клавіатура.",
+  },
+  "zh-Hans": {
+    back: "返回", menu: "菜单", guide: "节目指南", vod: "点播", rewind: "快退", play_pause: "播放 / 暂停", forward: "快进", record: "录制",
+    opt_none: "无", channels: "频道", remote: "遥控器", keypad: "数字键盘", grid: "网格", list: "列表",
+    f_entity: "Livebox 媒体播放器", f_remote_entity: "遥控器（留空则自动检测）", f_name: "名称",
+    f_default_panel: "默认打开的面板", f_channel_layout: "频道显示方式", f_list_height: "列表最大高度",
+    f_logo_template: "台标 URL 模板（{slug}、{name}、{number}）", f_show_artwork: "节目图片", f_show_progress: "进度条",
+    f_show_volume: "音量控制", f_show_remote: "遥控器按钮", f_show_keypad: "数字键盘按钮", f_hide_guide: "隐藏“GUIDE TV”",
+    f_close_on_select: "选择后关闭列表", f_power_on_delay: "开机后切换频道前的延迟",
+    f_builtin_logos: "内置频道台标", f_logo_path: "内置台标文件夹（留空 = 卡片旁的 logos/）",
+    err_entity: '请设置 "entity"（Livebox 的 media_player）。', err_domain: '"entity" 必须是 media_player 实体。', not_found: "未找到实体：{entity}",
+    st_powering: "正在开机…", st_changing: "正在切换频道…", st_live: "直播", st_paused: "已暂停", st_on: "已开启",
+    more_info: "更多信息", turn_on: "开启", turn_off: "关闭",
+    unreachable: "无法连接机顶盒", box_standby: "机顶盒处于待机状态", standby: "待机",
+    prev: "上一个频道", next: "下一个频道", play: "播放", pause: "暂停", vol_down: "音量 -", vol_up: "音量 +", mute: "静音", unmute: "取消静音",
+    choose: "选择频道", choose_standby: "选择频道（将开启机顶盒）", standby_hint: "选择频道会开启机顶盒。",
+    tab_all: "全部", tab_fav: "收藏", tab_recent: "最近", search: "搜索频道名称或编号", clear: "清除",
+    up: "上", down: "下", left: "左", right: "右", del: "删除", confirm: "确认",
+    kp_hint: "输入频道编号", kp_sending: "正在发送按键…", kp_unknown: "未知频道",
+    empty_fav: "暂无收藏。点击频道的星标即可添加。", empty_recent: "暂无最近观看的频道。", empty_search: "没有匹配的频道。", favorite: "收藏",
+    description: "控制 Orange TV UHD 机顶盒：频道、当前节目、遥控器和数字键盘。",
+  },
+};
+
+// Code de langue (HA, navigateur…) -> clé de I18N, ou null si la langue n'est pas traduite.
+const resolveLang = (raw) => {
+  const l = String(raw || "").replace("_", "-").toLowerCase();
+  if (!l) return null;
+  if (l === "pt-br") return "pt-BR";
+  if (l.startsWith("zh")) return "zh-Hans";
+  const base = l.split("-")[0];
+  if (base === "no" || base === "nn") return "nb";
+  return I18N[base] ? base : null;
+};
+
+// Dernier objet hass reçu par une carte : sert à l'éditeur, qui n'en reçoit pas.
+let lastHass = null;
+const currentLang = (hass) =>
+  (hass && hass.locale && resolveLang(hass.locale.language)) ||
+  (hass && resolveLang(hass.language)) ||
+  resolveLang(document.documentElement.lang) ||
+  resolveLang(navigator.language) ||
+  "en";
+
+const tr = (lang, key, vars) => {
+  const s = (I18N[lang] && I18N[lang][key]) ?? I18N.en[key] ?? key;
+  return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : s;
+};
+
 const REMOTE_KEYS = [
-  { cmd: "BACK", icon: "mdi:arrow-u-left-top", label: "Retour" },
-  { cmd: "MENU", icon: "mdi:home-outline", label: "Menu" },
-  { cmd: "GUIDE", icon: "mdi:television-guide", label: "Guide" },
-  { cmd: "VOD", icon: "mdi:filmstrip-box-multiple", label: "VOD" },
-  { cmd: "FBWD", icon: "mdi:rewind", label: "Retour rapide" },
-  { cmd: "PLAY/PAUSE", icon: "mdi:play-pause", label: "Lecture / pause" },
-  { cmd: "FFWD", icon: "mdi:fast-forward", label: "Avance rapide" },
-  { cmd: "REC", icon: "mdi:record-rec", label: "Enregistrer", cls: "rec" },
+  { cmd: "BACK", icon: "mdi:arrow-u-left-top", label: "back" },
+  { cmd: "MENU", icon: "mdi:home-outline", label: "menu" },
+  { cmd: "GUIDE", icon: "mdi:television-guide", label: "guide" },
+  { cmd: "VOD", icon: "mdi:filmstrip-box-multiple", label: "vod" },
+  { cmd: "FBWD", icon: "mdi:rewind", label: "rewind" },
+  { cmd: "PLAY/PAUSE", icon: "mdi:play-pause", label: "play_pause" },
+  { cmd: "FFWD", icon: "mdi:fast-forward", label: "forward" },
+  { cmd: "REC", icon: "mdi:record-rec", label: "record", cls: "rec" },
 ];
 
 const esc = (s) =>
@@ -515,6 +884,7 @@ class LiveboxTvCard extends HTMLElement {
         const def = DEFAULTS[it.name];
         return ["boolean", "number", "string"].includes(typeof def) && def !== "" ? { ...it, default: def } : it;
       });
+    const t = (k) => tr(currentLang(lastHass), k);
     return {
       schema: withDefaults([
         {
@@ -534,10 +904,10 @@ class LiveboxTvCard extends HTMLElement {
                 select: {
                   mode: "dropdown",
                   options: [
-                    { value: "none", label: "Aucun" },
-                    { value: "channels", label: "Chaînes" },
-                    { value: "remote", label: "Télécommande" },
-                    { value: "keypad", label: "Pavé numérique" },
+                    { value: "none", label: t("opt_none") },
+                    { value: "channels", label: t("channels") },
+                    { value: "remote", label: t("remote") },
+                    { value: "keypad", label: t("keypad") },
                   ],
                 },
               },
@@ -548,8 +918,8 @@ class LiveboxTvCard extends HTMLElement {
                 select: {
                   mode: "dropdown",
                   options: [
-                    { value: "grid", label: "Grille" },
-                    { value: "list", label: "Liste" },
+                    { value: "grid", label: t("grid") },
+                    { value: "list", label: t("list") },
                   ],
                 },
               },
@@ -575,26 +945,7 @@ class LiveboxTvCard extends HTMLElement {
           ],
         },
       ]),
-      computeLabel: (s) =>
-        ({
-          entity: "Lecteur multimédia Livebox",
-          remote_entity: "Télécommande (auto-détectée si vide)",
-          name: "Nom",
-          default_panel: "Panneau ouvert par défaut",
-          channel_layout: "Affichage des chaînes",
-          list_height: "Hauteur max. de la liste",
-          logo_template: "Modèle d'URL des logos ({slug}, {name}, {number})",
-          show_artwork: "Visuel du programme",
-          show_progress: "Barre de progression",
-          show_volume: "Contrôles du volume",
-          show_remote: "Bouton télécommande",
-          show_keypad: "Bouton pavé numérique",
-          hide_guide: "Masquer « GUIDE TV »",
-          close_on_select: "Fermer la liste après sélection",
-          power_on_delay: "Délai avant de zapper après l'allumage",
-          builtin_logos: "Logos des chaînes intégrés",
-          logo_path: "Dossier des logos intégrés (vide = logos/ à côté de la carte)",
-        }[s.name]),
+      computeLabel: (s) => (I18N.en[`f_${s.name}`] ? t(`f_${s.name}`) : undefined),
     };
   }
 
@@ -607,8 +958,8 @@ class LiveboxTvCard extends HTMLElement {
   }
 
   setConfig(config) {
-    if (!config || !config.entity) throw new Error('Veuillez définir "entity" (le media_player de la Livebox).');
-    if (!config.entity.startsWith("media_player.")) throw new Error('"entity" doit être une entité media_player.');
+    if (!config || !config.entity) throw new Error(tr(currentLang(this._hass || lastHass), "err_entity"));
+    if (!config.entity.startsWith("media_player.")) throw new Error(tr(currentLang(this._hass || lastHass), "err_domain"));
     this._config = { ...DEFAULTS, ...config };
     this._panel = this._config.default_panel && this._config.default_panel !== "none" ? this._config.default_panel : null;
     this._remoteCache = undefined;
@@ -618,6 +969,12 @@ class LiveboxTvCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    lastHass = hass;
+    const lang = currentLang(hass);
+    if (lang !== this._lang) {
+      this._lang = lang;
+      this._lastState = null; // nouvelle langue : on redessine
+    }
     if (!this._config) return;
     this._syncUserData();
     const st = hass.states[this._config.entity];
@@ -637,6 +994,10 @@ class LiveboxTvCard extends HTMLElement {
 
   get hass() {
     return this._hass;
+  }
+
+  _t(key, vars) {
+    return tr(this._lang || currentLang(this._hass), key, vars);
   }
 
   getCardSize() {
@@ -865,7 +1226,7 @@ class LiveboxTvCard extends HTMLElement {
   _toast(err) {
     this.dispatchEvent(
       new CustomEvent("hass-notification", {
-        detail: { message: `Livebox : ${(err && err.message) || err}` },
+        detail: { message: `Livebox: ${(err && err.message) || err}` },
         bubbles: true,
         composed: true,
       })
@@ -1060,7 +1421,7 @@ class LiveboxTvCard extends HTMLElement {
 
     const st = this._stateObj;
     if (!st) {
-      root.innerHTML = `${this._style()}<ha-card><div class="warning">Entité introuvable : ${esc(this._config.entity)}</div></ha-card>`;
+      root.innerHTML = `${this._style()}<ha-card><div class="warning">${esc(this._t("not_found", { entity: this._config.entity }))}</div></ha-card>`;
       return;
     }
 
@@ -1099,7 +1460,7 @@ class LiveboxTvCard extends HTMLElement {
     const hasRemote = !!remoteId && this._hass.states[remoteId] && this._hass.states[remoteId].state !== "unavailable";
     const p = this._config.show_progress && !off && !this._pending ? this._progress() : null;
 
-    const status = powering ? "Allumage…" : this._pending ? "Changement de chaîne…" : playing ? "En direct" : st.state === "paused" ? "En pause" : "Allumé";
+    const status = this._t(powering ? "st_powering" : this._pending ? "st_changing" : playing ? "st_live" : st.state === "paused" ? "st_paused" : "st_on");
 
     root.innerHTML = `
       ${this._style()}
@@ -1108,18 +1469,18 @@ class LiveboxTvCard extends HTMLElement {
           ${art ? `<div class="art" style="background-image:url('${esc(art)}')"></div>` : ""}
           <div class="shade"></div>
           <div class="hero-top">
-            <button class="name" data-action="more-info" title="Plus d'informations">
+            <button class="name" data-action="more-info" title="${esc(this._t("more_info"))}">
               ${this._icon("mdi:television-box")}<span>${esc(name)}</span>
             </button>
             <span class="status ${playing && !this._pending ? "live" : ""}">${esc(status)}</span>
-            ${this._btn("power", "mdi:power", off ? "Allumer" : "Éteindre", { cls: `power ${off ? "" : "on"}`, disabled: unavailable })}
+            ${this._btn("power", "mdi:power", this._t(off ? "turn_on" : "turn_off"), { cls: `power ${off ? "" : "on"}`, disabled: unavailable })}
           </div>
           <div class="hero-main">
             ${off ? `<div class="logo big off-logo">${this._icon("mdi:television-off")}</div>` : this._logo(cur, "big")}
             <div class="info">
               ${
                 off
-                  ? `<div class="chan-name">${esc(name)}</div><div class="show">${unavailable ? "Décodeur injoignable" : "Décodeur en veille"}</div>`
+                  ? `<div class="chan-name">${esc(name)}</div><div class="show">${esc(this._t(unavailable ? "unreachable" : "box_standby"))}</div>`
                   : `<div class="chan-name">${cur.num !== null ? `<span class="num">${esc(cur.num)}</span>` : ""}${esc(inList || cur.num !== null ? cur.name : cur.name.toLowerCase().replace(/^\w/, (c) => c.toUpperCase()))}</div>
                      ${show ? `<div class="show" title="${esc(show)}">${esc(show)}</div>` : ""}
                      ${series || episode ? `<div class="sub">${esc([series, episode].filter(Boolean).join(" · "))}</div>` : ""}`
@@ -1139,16 +1500,16 @@ class LiveboxTvCard extends HTMLElement {
 
         <div class="controls">
           <div class="group">
-            ${this._btn("prev", "mdi:chevron-down", "Chaîne précédente", { disabled: off })}
-            ${this._btn("playpause", playing ? "mdi:pause" : "mdi:play", playing ? "Pause" : "Lecture", { cls: "primary", disabled: off })}
-            ${this._btn("next", "mdi:chevron-up", "Chaîne suivante", { disabled: off })}
+            ${this._btn("prev", "mdi:chevron-down", this._t("prev"), { disabled: off })}
+            ${this._btn("playpause", playing ? "mdi:pause" : "mdi:play", this._t(playing ? "pause" : "play"), { cls: "primary", disabled: off })}
+            ${this._btn("next", "mdi:chevron-up", this._t("next"), { disabled: off })}
           </div>
           ${
             this._config.show_volume
               ? `<div class="group">
-                  ${this._btn("voldown", "mdi:volume-minus", "Volume -", { disabled: off })}
-                  ${this._btn("mute", a.is_volume_muted ? "mdi:volume-off" : "mdi:volume-high", a.is_volume_muted ? "Rétablir le son" : "Couper le son", { cls: a.is_volume_muted ? "active" : "", disabled: off })}
-                  ${this._btn("volup", "mdi:volume-plus", "Volume +", { disabled: off })}
+                  ${this._btn("voldown", "mdi:volume-minus", this._t("vol_down"), { disabled: off })}
+                  ${this._btn("mute", a.is_volume_muted ? "mdi:volume-off" : "mdi:volume-high", this._t(a.is_volume_muted ? "unmute" : "mute"), { cls: a.is_volume_muted ? "active" : "", disabled: off })}
+                  ${this._btn("volup", "mdi:volume-plus", this._t("vol_up"), { disabled: off })}
                 </div>`
               : ""
           }
@@ -1157,11 +1518,11 @@ class LiveboxTvCard extends HTMLElement {
         <div class="bar-row">
           <button class="source ${this._panel === "channels" && !off ? "open" : ""}" data-action="panel" data-value="channels" ${off ? "disabled" : ""}>
             ${this._icon("mdi:format-list-bulleted")}
-            <span class="source-label">${off ? "Chaînes" : cur.num !== null ? `${esc(cur.num)} · ${esc(cur.name)}` : "Choisir une chaîne"}</span>
+            <span class="source-label">${off ? esc(this._t("channels")) : cur.num !== null ? `${esc(cur.num)} · ${esc(cur.name)}` : esc(this._t("choose"))}</span>
             ${this._icon(this._panel === "channels" && !off ? "mdi:chevron-up" : "mdi:chevron-down")}
           </button>
-          ${this._config.show_keypad ? this._btn("panel", "mdi:dialpad", "Pavé numérique", { value: "keypad", cls: `tool ${this._panel === "keypad" && !off ? "active" : ""}`, disabled: off }) : ""}
-          ${this._config.show_remote && hasRemote ? this._btn("panel", "mdi:remote", "Télécommande", { value: "remote", cls: `tool ${this._panel === "remote" && !off ? "active" : ""}`, disabled: off }) : ""}
+          ${this._config.show_keypad ? this._btn("panel", "mdi:dialpad", this._t("keypad"), { value: "keypad", cls: `tool ${this._panel === "keypad" && !off ? "active" : ""}`, disabled: off }) : ""}
+          ${this._config.show_remote && hasRemote ? this._btn("panel", "mdi:remote", this._t("remote"), { value: "remote", cls: `tool ${this._panel === "remote" && !off ? "active" : ""}`, disabled: off }) : ""}
         </div>
 
         ${!off ? this._panelHtml(hasRemote) : ""}
@@ -1198,21 +1559,21 @@ class LiveboxTvCard extends HTMLElement {
       ${this._style()}
       <ha-card class="is-standby ${unavailable ? "is-unavailable" : ""}">
         <div class="standby">
-          <button class="standby-info" data-action="more-info" title="Plus d'informations">
+          <button class="standby-info" data-action="more-info" title="${esc(this._t("more_info"))}">
             <span class="standby-icon">${this._icon(unavailable ? "mdi:lan-disconnect" : "mdi:television-off")}</span>
             <span class="standby-text">
               <span class="standby-name">${esc(name)}</span>
-              <span class="standby-state">${unavailable ? "Décodeur injoignable" : "En veille"}</span>
+              <span class="standby-state">${esc(this._t(unavailable ? "unreachable" : "standby"))}</span>
             </span>
           </button>
           ${
             unavailable
               ? ""
-              : this._btn("panel", "mdi:format-list-bulleted", "Choisir une chaîne (allume le décodeur)", { value: "channels", cls: `tool ${panel === "channels" ? "active" : ""}` })
+              : this._btn("panel", "mdi:format-list-bulleted", this._t("choose_standby"), { value: "channels", cls: `tool ${panel === "channels" ? "active" : ""}` })
           }
-          ${this._btn("power", "mdi:power", "Allumer", { cls: "tool power-off", disabled: unavailable })}
+          ${this._btn("power", "mdi:power", this._t("turn_on"), { cls: "tool power-off", disabled: unavailable })}
         </div>
-        ${panel ? `<div class="standby-hint">${this._icon("mdi:information-outline")}Choisir une chaîne allume le décodeur.</div>${this._panelHtml(false)}` : ""}
+        ${panel ? `<div class="standby-hint">${this._icon("mdi:information-outline")}${esc(this._t("standby_hint"))}</div>${this._panelHtml(false)}` : ""}
       </ha-card>
     `;
   }
@@ -1220,18 +1581,18 @@ class LiveboxTvCard extends HTMLElement {
   _panelHtml(hasRemote) {
     if (this._panel === "channels") {
       const tabs = [
-        ["all", "Toutes", "mdi:television-classic"],
-        ["fav", "Favoris", "mdi:star"],
-        ["recent", "Récentes", "mdi:history"],
+        ["all", this._t("tab_all"), "mdi:television-classic"],
+        ["fav", this._t("tab_fav"), "mdi:star"],
+        ["recent", this._t("tab_recent"), "mdi:history"],
       ];
       return `<div class="panel channels">
         <div class="search-row">
           ${this._icon("mdi:magnify")}
-          <input class="search" type="search" placeholder="Rechercher une chaîne ou un numéro" value="${esc(this._search)}" autocomplete="off" enterkeyhint="go">
-          ${this._search ? this._btn("clear", "mdi:close", "Effacer", { cls: "mini" }) : ""}
+          <input class="search" type="search" placeholder="${esc(this._t("search"))}" value="${esc(this._search)}" autocomplete="off" enterkeyhint="go">
+          ${this._search ? this._btn("clear", "mdi:close", this._t("clear"), { cls: "mini" }) : ""}
         </div>
         <div class="tabs">
-          ${tabs.map(([v, l, i]) => `<button class="tab ${this._tab === v ? "active" : ""}" data-action="tab" data-value="${v}">${this._icon(i)}${l}</button>`).join("")}
+          ${tabs.map(([v, l, i]) => `<button class="tab ${this._tab === v ? "active" : ""}" data-action="tab" data-value="${v}">${this._icon(i)}${esc(l)}</button>`).join("")}
         </div>
         <div class="list ${this._config.channel_layout === "list" ? "as-list" : "as-grid"}" style="max-height:${Number(this._config.list_height) || 340}px"></div>
       </div>`;
@@ -1239,14 +1600,14 @@ class LiveboxTvCard extends HTMLElement {
     if (this._panel === "remote" && hasRemote) {
       return `<div class="panel remote">
         <div class="dpad">
-          <button class="dp up" data-action="key" data-value="UP" aria-label="Haut">${this._icon("mdi:chevron-up")}</button>
-          <button class="dp left" data-action="key" data-value="LEFT" aria-label="Gauche">${this._icon("mdi:chevron-left")}</button>
+          <button class="dp up" data-action="key" data-value="UP" aria-label="${esc(this._t("up"))}">${this._icon("mdi:chevron-up")}</button>
+          <button class="dp left" data-action="key" data-value="LEFT" aria-label="${esc(this._t("left"))}">${this._icon("mdi:chevron-left")}</button>
           <button class="dp ok" data-action="key" data-value="OK" aria-label="OK">OK</button>
-          <button class="dp right" data-action="key" data-value="RIGHT" aria-label="Droite">${this._icon("mdi:chevron-right")}</button>
-          <button class="dp down" data-action="key" data-value="DOWN" aria-label="Bas">${this._icon("mdi:chevron-down")}</button>
+          <button class="dp right" data-action="key" data-value="RIGHT" aria-label="${esc(this._t("right"))}">${this._icon("mdi:chevron-right")}</button>
+          <button class="dp down" data-action="key" data-value="DOWN" aria-label="${esc(this._t("down"))}">${this._icon("mdi:chevron-down")}</button>
         </div>
         <div class="keys">
-          ${REMOTE_KEYS.map((k) => `<button class="key ${k.cls || ""}" data-action="key" data-value="${k.cmd}" title="${k.label}">${this._icon(k.icon)}<span>${k.label}</span></button>`).join("")}
+          ${REMOTE_KEYS.map((k) => `<button class="key ${k.cls || ""}" data-action="key" data-value="${k.cmd}" title="${esc(this._t(k.label))}">${this._icon(k.icon)}<span>${esc(this._t(k.label))}</span></button>`).join("")}
         </div>
       </div>`;
     }
@@ -1256,9 +1617,9 @@ class LiveboxTvCard extends HTMLElement {
         <div class="kp-display"></div>
         <div class="kp-grid">
           ${keys.map((k) => `<button class="kp" data-action="digit" data-value="${k}">${k}</button>`).join("")}
-          <button class="kp fn" data-action="kp-del" aria-label="Effacer">${this._icon("mdi:backspace-outline")}</button>
+          <button class="kp fn" data-action="kp-del" aria-label="${esc(this._t("del"))}">${this._icon("mdi:backspace-outline")}</button>
           <button class="kp" data-action="digit" data-value="0">0</button>
-          <button class="kp fn go" data-action="kp-ok" aria-label="Valider">${this._icon("mdi:check")}</button>
+          <button class="kp fn go" data-action="kp-ok" aria-label="${esc(this._t("confirm"))}">${this._icon("mdi:check")}</button>
         </div>
       </div>`;
     }
@@ -1269,13 +1630,13 @@ class LiveboxTvCard extends HTMLElement {
     const el = this.shadowRoot.querySelector(".kp-display");
     if (!el) return;
     if (!this._keypad) {
-      el.innerHTML = `<span class="kp-hint">Tapez un numéro de chaîne</span>`;
+      el.innerHTML = `<span class="kp-hint">${esc(this._t("kp_hint"))}</span>`;
       return;
     }
     const match = this._channels().find((c) => c.num === String(Number(this._keypad)));
     el.innerHTML = `${match ? this._logo(match, "small") : ""}
       <span class="kp-num">${esc(this._keypad)}</span>
-      <span class="kp-name">${match ? esc(match.name) : this._remoteId() && this._stateObj && this._stateObj.state !== "off" ? "Envoi des touches…" : "Chaîne inconnue"}</span>
+      <span class="kp-name">${match ? esc(match.name) : this._remoteId() && this._stateObj && this._stateObj.state !== "off" ? esc(this._t("kp_sending")) : esc(this._t("kp_unknown"))}</span>
       <span class="kp-timer"></span>`;
   }
 
@@ -1289,11 +1650,11 @@ class LiveboxTvCard extends HTMLElement {
     if (!chans.length) {
       const msg =
         this._tab === "fav" && !this._search
-          ? "Aucun favori. Touchez l'étoile d'une chaîne pour l'ajouter."
+          ? this._t("empty_fav")
           : this._tab === "recent" && !this._search
-          ? "Aucune chaîne récente."
-          : "Aucune chaîne ne correspond.";
-      el.innerHTML = `<div class="empty">${this._icon(this._tab === "fav" ? "mdi:star-outline" : "mdi:television-off")}<span>${msg}</span></div>`;
+          ? this._t("empty_recent")
+          : this._t("empty_search");
+      el.innerHTML = `<div class="empty">${this._icon(this._tab === "fav" ? "mdi:star-outline" : "mdi:television-off")}<span>${esc(msg)}</span></div>`;
       return;
     }
     el.innerHTML = chans
@@ -1301,7 +1662,7 @@ class LiveboxTvCard extends HTMLElement {
         (c) => `<div class="chan ${c.source === current ? "current" : ""}" data-action="select" data-value="${esc(c.source)}" role="button" tabindex="0" title="${esc(c.source)}">
           ${this._logo(c, "small")}
           <div class="chan-text"><span class="chan-num">${esc(c.num ?? "")}</span><span class="chan-title">${esc(c.name)}</span></div>
-          <button class="star ${fav.has(c.source) ? "on" : ""}" data-action="fav" data-value="${esc(c.source)}" aria-label="Favori">${this._icon(fav.has(c.source) ? "mdi:star" : "mdi:star-outline")}</button>
+          <button class="star ${fav.has(c.source) ? "on" : ""}" data-action="fav" data-value="${esc(c.source)}" aria-label="${esc(this._t("favorite"))}">${this._icon(fav.has(c.source) ? "mdi:star" : "mdi:star-outline")}</button>
         </div>`
       )
       .join("");
@@ -1503,7 +1864,7 @@ if (!window.customCards.some((c) => c.type === CARD_TAG)) {
   window.customCards.push({
     type: CARD_TAG,
     name: "Livebox TV Card",
-    description: "Contrôle du décodeur TV UHD Orange : chaînes, programme en cours, télécommande et pavé numérique.",
+    description: tr(currentLang(), "description"),
     preview: true,
     documentationURL: "https://github.com/aubierr/ha-livebox-card",
   });
