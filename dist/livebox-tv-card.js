@@ -1708,7 +1708,7 @@ class LiveboxTvCard extends HTMLElement {
       .status { margin-left: auto; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: rgba(255,255,255,.14); white-space: nowrap; }
       .status.live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #ff3b30; margin-right: 6px; vertical-align: middle; animation: pulse 1.6s infinite; }
       @keyframes pulse { 50% { opacity: .3; } }
-      .btn.power { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; transition: background .2s, transform .1s; }
+      .btn.power { flex: none; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; transition: background .2s, transform .1s; }
       .btn.power.on { background: var(--ltv-orange); box-shadow: 0 0 0 4px rgba(255,121,0,.25); }
       .btn.power:active { transform: scale(.92); }
 
@@ -1867,6 +1867,13 @@ if (!window.customCards.some((c) => c.type === CARD_TAG)) {
     description: tr(currentLang(), "description"),
     preview: true,
     documentationURL: "https://github.com/aubierr/ha-livebox-card",
+    // Sélecteur de cartes, onglet « Par entité » : proposée uniquement pour un décodeur Livebox.
+    getEntitySuggestion: (hass, entityId) => {
+      if (!entityId.startsWith("media_player.")) return null;
+      const entry = hass.entities && hass.entities[entityId];
+      const isLivebox = entry && entry.platform ? entry.platform === "liveboxtvuhd" : /livebox/i.test(entityId);
+      return isLivebox ? { config: { type: `custom:${CARD_TAG}`, entity: entityId } } : null;
+    },
   });
 }
 
