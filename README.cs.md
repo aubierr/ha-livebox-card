@@ -2,10 +2,11 @@
 
 # Livebox TV Card
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+<!-- ha-marketplace:exclude-start -->
 [![Validace HACS](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml)
 
-[![Otevřít v HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+[![Otevřít v Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+<!-- ha-marketplace:exclude-end -->
 
 | Světlý motiv | Tmavý motiv |
 | --- | --- |
@@ -31,7 +32,17 @@ Karta Lovelace pro Home Assistant, která ovládá **set-top box Orange TV UHD**
 
 Vyžaduje Home Assistant 2024.11 nebo novější a integraci liveboxtvuhd.
 
-### HACS (vlastní repozitář)
+<!-- ha-marketplace:exclude-start -->
+### Marketplace (Home Assistant 2026.11 nebo novější)
+Nejjednodušší: klikněte na toto tlačítko, otevře kartu přímo v Marketplace vašeho Home Assistantu.
+
+[![Otevřít v Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+
+Nebo ručně:
+1. *Nastavení → Marketplace → Přidat z odkazu* → zadejte `https://github.com/aubierr/ha-livebox-card` a zvolte *Přidat* (typ **Dashboard**, pokud se zobrazí dotaz).
+2. Nainstalujte **Livebox TV Card** a poté znovu načtěte prohlížeč.
+
+### HACS (Home Assistant 2026.10 nebo starší)
 Nejjednodušší: klikněte na toto tlačítko, otevře kartu přímo v HACS vašeho Home Assistantu.
 
 [![Otevřít v HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
@@ -51,6 +62,7 @@ Ještě nemáte HACS? Postupujte podle [průvodce instalací HACS](https://hacs.
    ```
 2. *Nastavení → Dashboardy → ⋮ → Zdroje* → přidejte `/local/livebox-tv-card.js` (typ **Modul JavaScript**).
 3. Znovu načtěte prohlížeč (Ctrl+F5).
+<!-- ha-marketplace:exclude-end -->
 
 Karta hledá loga ve složce `logos/` vedle souboru `.js`. Pokud tam nejsou
 (například když HACS nainstaloval jen soubor `.js`), načte je automaticky z internetu.

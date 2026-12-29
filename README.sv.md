@@ -2,10 +2,11 @@
 
 # Livebox TV Card
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+<!-- ha-marketplace:exclude-start -->
 [![HACS-validering](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml)
 
-[![Öppna i HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+[![Öppna i Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+<!-- ha-marketplace:exclude-end -->
 
 | Ljust tema | Mörkt tema |
 | --- | --- |
@@ -31,7 +32,17 @@ Lovelace-kort för Home Assistant som styr **Orange TV UHD-digitalboxen** via in
 
 Kräver Home Assistant 2024.11 eller senare och integrationen liveboxtvuhd.
 
-### HACS (anpassat arkiv)
+<!-- ha-marketplace:exclude-start -->
+### Marketplace (Home Assistant 2026.11 eller senare)
+Enklast: klicka på den här knappen, den öppnar kortet direkt i Marketplace i din Home Assistant.
+
+[![Öppna i Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+
+Eller manuellt:
+1. *Inställningar → Marketplace → Lägg till från länk* → ange `https://github.com/aubierr/ha-livebox-card` och välj *Lägg till* (typ **Dashboard** om du tillfrågas).
+2. Installera **Livebox TV Card** och ladda sedan om webbläsaren.
+
+### HACS (Home Assistant 2026.10 eller tidigare)
 Enklast: klicka på den här knappen, den öppnar kortet direkt i HACS i din Home Assistant.
 
 [![Öppna i HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
@@ -51,6 +62,7 @@ Har du inte HACS ännu? Följ [installationsguiden för HACS](https://hacs.xyz/d
    ```
 2. *Inställningar → Instrumentpaneler → ⋮ → Resurser* → lägg till `/local/livebox-tv-card.js` (typ **JavaScript-modul**).
 3. Ladda om webbläsaren (Ctrl+F5).
+<!-- ha-marketplace:exclude-end -->
 
 Kortet letar efter logotyperna i mappen `logos/` bredvid `.js`-filen. Om de inte finns där
 (till exempel om HACS bara installerade `.js`-filen) laddas de automatiskt från internet.

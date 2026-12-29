@@ -1,0 +1,33 @@
+# Joint à chaque release la carte seule (.js) et la carte avec ses logos (.zip).
+# Le Marketplace installe le ZIP à partir de Home Assistant 2026.12 ; les versions
+# plus anciennes (et HACS) prennent le .js et chargent les logos depuis Internet.
+name: Fichiers de la release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  assets:
+    name: ZIP et JS
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Vérifier que la version de la carte correspond au tag
+        run: grep -qF "const CARD_VERSION = \"${TAG#v}\";" dist/livebox-tv-card.js
+
+      - name: Créer le ZIP (contenu de dist/ à la racine)
+        run: cd dist && zip -qr ../livebox-tv-card.zip .
+
+      - name: Joindre les fichiers à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" livebox-tv-card.zip dist/livebox-tv-card.js --clobber

@@ -2,10 +2,11 @@
 
 # Livebox TV Card
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+<!-- ha-marketplace:exclude-start -->
 [![HACS 验证](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml)
 
-[![在 HACS 中打开](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+[![在 Marketplace 中打开](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+<!-- ha-marketplace:exclude-end -->
 
 | 浅色主题 | 深色主题 |
 | --- | --- |
@@ -31,7 +32,17 @@
 
 需要 Home Assistant 2024.11 或更高版本，以及 liveboxtvuhd 集成。
 
-### HACS（自定义存储库）
+<!-- ha-marketplace:exclude-start -->
+### Marketplace（Home Assistant 2026.11 或更高版本）
+最简单的方法：点击此按钮，即可直接在你的 Home Assistant 的 Marketplace 中打开本卡片。
+
+[![在 Marketplace 中打开](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+
+或手动操作：
+1. *设置 → Marketplace → 通过链接添加* → 输入 `https://github.com/aubierr/ha-livebox-card`，然后点击*添加*（如需选择类型，请选 **Dashboard**）。
+2. 安装 **Livebox TV Card**，然后刷新浏览器。
+
+### HACS（Home Assistant 2026.10 或更早版本）
 最简单的方法：点击此按钮，即可直接在你的 Home Assistant 的 HACS 中打开本卡片。
 
 [![在 HACS 中打开](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
@@ -51,6 +62,7 @@
    ```
 2. *设置 → 仪表盘 → ⋮ → 资源* → 添加 `/local/livebox-tv-card.js`（类型为 **JavaScript 模块**）。
 3. 刷新浏览器（Ctrl+F5）。
+<!-- ha-marketplace:exclude-end -->
 
 卡片会在 `.js` 文件旁边的 `logos/` 文件夹中查找台标。如果找不到
 （例如 HACS 只安装了 `.js` 文件），会自动从互联网加载。

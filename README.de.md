@@ -2,10 +2,11 @@
 
 # Livebox TV Card
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+<!-- ha-marketplace:exclude-start -->
 [![HACS-Validierung](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml)
 
-[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+[![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+<!-- ha-marketplace:exclude-end -->
 
 | Helles Design | Dunkles Design |
 | --- | --- |
@@ -31,7 +32,17 @@ Lovelace-Karte für Home Assistant zur Steuerung des **Orange TV-UHD-Receivers**
 
 Erfordert Home Assistant 2024.11 oder neuer sowie die Integration liveboxtvuhd.
 
-### HACS (benutzerdefiniertes Repository)
+<!-- ha-marketplace:exclude-start -->
+### Marketplace (Home Assistant 2026.11 oder neuer)
+Am einfachsten: Klicke auf diese Schaltfläche, sie öffnet die Karte direkt im Marketplace deines Home Assistant.
+
+[![Im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+
+Oder manuell:
+1. *Einstellungen → Marketplace → Über Link hinzufügen* → `https://github.com/aubierr/ha-livebox-card` eingeben, dann *Hinzufügen* (Typ **Dashboard**, falls gefragt).
+2. **Livebox TV Card** installieren und den Browser neu laden.
+
+### HACS (Home Assistant 2026.10 oder älter)
 Am einfachsten: Klicke auf diese Schaltfläche, sie öffnet die Karte direkt im HACS deines Home Assistant.
 
 [![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
@@ -51,6 +62,7 @@ HACS noch nicht installiert? Folge der [HACS-Installationsanleitung](https://hac
    ```
 2. *Einstellungen → Dashboards → ⋮ → Ressourcen* → `/local/livebox-tv-card.js` hinzufügen (Typ **JavaScript-Modul**).
 3. Browser neu laden (Strg+F5).
+<!-- ha-marketplace:exclude-end -->
 
 Die Karte sucht die Logos im Ordner `logos/` neben der `.js`-Datei. Sind sie dort nicht vorhanden
 (zum Beispiel, wenn HACS nur die `.js`-Datei installiert hat), lädt sie sie automatisch aus dem Internet.

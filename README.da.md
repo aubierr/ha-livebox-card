@@ -2,10 +2,11 @@
 
 # Livebox TV Card
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+<!-- ha-marketplace:exclude-start -->
 [![HACS-validering](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml)
 
-[![Åbn i HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+[![Åbn i Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+<!-- ha-marketplace:exclude-end -->
 
 | Lyst tema | Mørkt tema |
 | --- | --- |
@@ -31,7 +32,17 @@ Lovelace-kort til Home Assistant, der styrer **Orange TV UHD-boksen** via integr
 
 Kræver Home Assistant 2024.11 eller nyere og integrationen liveboxtvuhd.
 
-### HACS (brugerdefineret repository)
+<!-- ha-marketplace:exclude-start -->
+### Marketplace (Home Assistant 2026.11 eller nyere)
+Det nemmeste: klik på denne knap, den åbner kortet direkte i Marketplace i din Home Assistant.
+
+[![Åbn i Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+
+Eller manuelt:
+1. *Indstillinger → Marketplace → Tilføj fra link* → indtast `https://github.com/aubierr/ha-livebox-card`, og vælg *Tilføj* (type **Dashboard**, hvis du bliver spurgt).
+2. Installer **Livebox TV Card**, og genindlæs derefter browseren.
+
+### HACS (Home Assistant 2026.10 eller ældre)
 Det nemmeste: klik på denne knap, den åbner kortet direkte i HACS i din Home Assistant.
 
 [![Åbn i HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
@@ -51,6 +62,7 @@ Har du ikke HACS endnu? Følg [installationsvejledningen til HACS](https://hacs.
    ```
 2. *Indstillinger → Dashboards → ⋮ → Ressourcer* → tilføj `/local/livebox-tv-card.js` (type **JavaScript-modul**).
 3. Genindlæs browseren (Ctrl+F5).
+<!-- ha-marketplace:exclude-end -->
 
 Kortet leder efter logoerne i mappen `logos/` ved siden af `.js`-filen. Hvis de ikke er der
 (for eksempel hvis HACS kun installerede `.js`-filen), henter det dem automatisk fra internettet.

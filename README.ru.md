@@ -2,10 +2,11 @@
 
 # Livebox TV Card
 
-[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+<!-- ha-marketplace:exclude-start -->
 [![Проверка HACS](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml/badge.svg)](https://github.com/aubierr/ha-livebox-card/actions/workflows/validate.yml)
 
-[![Открыть в HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+[![Открыть в Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+<!-- ha-marketplace:exclude-end -->
 
 | Светлая тема | Тёмная тема |
 | --- | --- |
@@ -31,7 +32,17 @@
 
 Требуется Home Assistant 2024.11 или новее и интеграция liveboxtvuhd.
 
-### HACS (пользовательский репозиторий)
+<!-- ha-marketplace:exclude-start -->
+### Marketplace (Home Assistant 2026.11 или новее)
+Проще всего: нажмите эту кнопку, она откроет карточку прямо в Marketplace вашего Home Assistant.
+
+[![Открыть в Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
+
+Или вручную:
+1. *Настройки → Marketplace → Добавить по ссылке* → введите `https://github.com/aubierr/ha-livebox-card` и нажмите *Добавить* (тип **Dashboard**, если появится запрос).
+2. Установите **Livebox TV Card** и перезагрузите браузер.
+
+### HACS (Home Assistant 2026.10 или старше)
 Проще всего: нажмите эту кнопку, она откроет карточку прямо в HACS вашего Home Assistant.
 
 [![Открыть в HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
@@ -51,6 +62,7 @@ HACS ещё не установлен? Воспользуйтесь [руков�
    ```
 2. *Настройки → Панели → ⋮ → Ресурсы* → добавьте `/local/livebox-tv-card.js` (тип **Модуль JavaScript**).
 3. Перезагрузите браузер (Ctrl+F5).
+<!-- ha-marketplace:exclude-end -->
 
 Карточка ищет логотипы в папке `logos/` рядом с файлом `.js`. Если их там нет
 (например, если HACS установил только файл `.js`), она автоматически загружает их из интернета.
