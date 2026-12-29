@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.jpg binary
+# dist/ est ignoré par défaut dans les langages et l'analyse CodeQL de GitHub : ici, c'est le code source.
+dist/livebox-tv-card.js linguist-vendored=false linguist-generated=false

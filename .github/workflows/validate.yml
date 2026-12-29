@@ -18,3 +18,15 @@ jobs:
         uses: hacs/action@main
         with:
           category: plugin
+
+  carte:
+    name: Carte
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Syntaxe (module JavaScript)
+        run: |
+          cp dist/livebox-tv-card.js "$RUNNER_TEMP/carte.mjs"
+          node --check "$RUNNER_TEMP/carte.mjs"
+      - name: Traductions et logos
+        run: node tools/check.mjs
