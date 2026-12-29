@@ -1,33 +1,44 @@
-# Joint à chaque release la carte seule (.js) et la carte avec ses logos (.zip).
+# Pousser un tag vX.Y.Z publie la release, avec les notes de cette version dans CHANGELOG.md.
+# Deux fichiers y sont joints : la carte seule (.js) et la carte avec ses logos (.zip).
 # Le Marketplace installe le ZIP à partir de Home Assistant 2026.12 ; les versions
 # plus anciennes (et HACS) prennent le .js et chargent les logos depuis Internet.
-name: Fichiers de la release
+name: Release
 
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v*"]
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
-  assets:
-    name: ZIP et JS
+  release:
+    name: Publier la release
     runs-on: ubuntu-latest
-    env:
-      TAG: ${{ github.event.release.tag_name }}
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.release.tag_name }}
 
-      - name: Vérifier que la version de la carte correspond au tag
-        run: grep -qF "const CARD_VERSION = \"${TAG#v}\";" dist/livebox-tv-card.js
+      - name: Vérifications
+        run: |
+          cp dist/livebox-tv-card.js "$RUNNER_TEMP/carte.mjs"
+          node --check "$RUNNER_TEMP/carte.mjs"
+          node tools/check.mjs "$GITHUB_REF_NAME"
+
+      - name: Notes de version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## $version" '$0 == v { f = 1; next } /^## / { if (f) exit } f' CHANGELOG.md | sed '/./,$!d' > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md" || { echo "Pas de notes pour $version dans CHANGELOG.md"; exit 1; }
+          cat "$RUNNER_TEMP/notes.md"
 
       - name: Créer le ZIP (contenu de dist/ à la racine)
-        run: cd dist && zip -qr ../livebox-tv-card.zip .
+        run: cd dist && zip -qr "$RUNNER_TEMP/livebox-tv-card.zip" .
 
-      - name: Joindre les fichiers à la release
+      - name: Publier
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" livebox-tv-card.zip dist/livebox-tv-card.js --clobber
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "$RUNNER_TEMP/livebox-tv-card.zip" dist/livebox-tv-card.js

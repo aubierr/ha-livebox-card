@@ -28,5 +28,5 @@ jobs:
         run: |
           cp dist/livebox-tv-card.js "$RUNNER_TEMP/carte.mjs"
           node --check "$RUNNER_TEMP/carte.mjs"
-      - name: Traductions et logos
+      - name: Traductions, logos et version
         run: node tools/check.mjs

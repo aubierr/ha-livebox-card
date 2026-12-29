@@ -1,5 +1,5 @@
-// Contrôles de la carte, lancés à chaque push : node tools/check.mjs
-// (traductions complètes et logos locaux présents)
+// Contrôles de la carte, lancés à chaque push : node tools/check.mjs [tag]
+// (traductions complètes, logos locaux présents, même version dans la carte, le CHANGELOG et le tag)
 import { readFileSync, existsSync } from "node:fs";
 import vm from "node:vm";
 
@@ -38,8 +38,14 @@ for (const [name, path] of Object.entries(logos)) {
   if (!existsSync(new URL(`../dist/logos/${file}`, import.meta.url))) errors.push(`${name} : dist/logos/${file} absent`);
 }
 
+const version = src.match(/^const CARD_VERSION = "([^"]+)";/m)?.[1];
+const changelog = readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8").match(/^## (\S+)/m)?.[1];
+const tag = process.argv[2];
+if (!version || version !== changelog) errors.push(`Version ${version} dans la carte, ${changelog} en tête du CHANGELOG`);
+if (tag && tag !== `v${version}`) errors.push(`Tag ${tag}, mais version ${version} dans la carte`);
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`OK : ${Object.keys(i18n).length} langues, ${ref.length} textes, ${Object.keys(logos).length} chaînes`);
+console.log(`OK : version ${version}, ${Object.keys(i18n).length} langues, ${ref.length} textes, ${Object.keys(logos).length} chaînes`);
