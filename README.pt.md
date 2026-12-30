@@ -38,19 +38,14 @@ A forma mais simples: clique neste botão, que abre o cartão diretamente no Mar
 
 [![Abrir no Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Ou manualmente:
-1. *Definições → Marketplace → Adicionar a partir de uma ligação* → introduza `https://github.com/aubierr/ha-livebox-card` e escolha *Adicionar* (tipo **Dashboard**, se for pedido).
-2. Instale o **Livebox TV Card** e recarregue o navegador.
+Ou manualmente: em *Definições → Marketplace*, procure **Livebox TV Card**, instale o cartão e recarregue o navegador.
 
 ### HACS (Home Assistant 2026.10 ou anterior)
 A forma mais simples: clique neste botão, que abre o cartão diretamente no HACS do seu Home Assistant.
 
 [![Abrir no HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Ou manualmente:
-1. HACS → ⋮ → *Repositórios personalizados* → adicione `https://github.com/aubierr/ha-livebox-card`, tipo **Dashboard**
-   ([ajuda do HACS sobre repositórios personalizados](https://hacs.xyz/docs/faq/custom_repositories/)).
-2. Instale o **Livebox TV Card** e recarregue o navegador.
+Ou manualmente: procure **Livebox TV Card** no HACS, instale o cartão e recarregue o navegador.
 
 Ainda não tem o HACS? Siga o [guia de instalação do HACS](https://hacs.xyz/docs/use/).
 
@@ -128,7 +123,7 @@ logos:
 
 ### Logótipos dos canais
 O cartão inclui os **logótipos reais** dos canais, guardados **localmente** na pasta
-[`dist/logos/`](dist/logos) (226 ficheiros, 3,5 MB, máx. 256 px):
+[`dist/logos/`](dist/logos) (226 ficheiros, 2,9 MB, máx. 256 px):
 
 | Lista da integração | Canais | Com logótipo | Sem logótipo |
 | --- | --- | --- | --- |
@@ -136,9 +131,9 @@ O cartão inclui os **logótipos reais** dos canais, guardados **localmente** na
 | Caraíbas | 177 | 174 | ATV, Nina Novelas, Cheval TV |
 | Polónia | 210 | 4 | ainda não suportada |
 
-Fontes: o repositório livre [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (168 ficheiros), a base de dados
-[iptv-org](https://github.com/iptv-org/database) (56 ficheiros: imgur, Wikimedia, sites dos canais),
-[picons](https://github.com/picons/picons) (Trace Tropical) e [france.tv](https://www.france.tv/) (Mieux).
+Fontes: [Wikimedia Commons](https://commons.wikimedia.org/) (151 ficheiros) e
+[picons](https://github.com/picons/picons) (49 ficheiros, GPL-3.0).
+Os 26 logótipos sem licença livre (Ligue 1+, Pitchoun TV, ETV…) são substituídos por mosaicos neutros próprios com o nome do canal.
 O detalhe ficheiro a ficheiro está em [`dist/logos/CREDITS.md`](dist/logos/CREDITS.md).
 
 Vários canais partilham um ficheiro (as emissões regionais usam o logótipo da France 3, a Marmite TV o da

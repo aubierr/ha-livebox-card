@@ -38,19 +38,14 @@ Enklast: klicka på den här knappen, den öppnar kortet direkt i Marketplace i 
 
 [![Öppna i Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Eller manuellt:
-1. *Inställningar → Marketplace → Lägg till från länk* → ange `https://github.com/aubierr/ha-livebox-card` och välj *Lägg till* (typ **Dashboard** om du tillfrågas).
-2. Installera **Livebox TV Card** och ladda sedan om webbläsaren.
+Eller manuellt: sök i *Inställningar → Marketplace* efter **Livebox TV Card**, installera kortet och ladda sedan om webbläsaren.
 
 ### HACS (Home Assistant 2026.10 eller tidigare)
 Enklast: klicka på den här knappen, den öppnar kortet direkt i HACS i din Home Assistant.
 
 [![Öppna i HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Eller manuellt:
-1. HACS → ⋮ → *Anpassade arkiv* → lägg till `https://github.com/aubierr/ha-livebox-card`, typ **Dashboard**
-   ([HACS-hjälp om anpassade arkiv](https://hacs.xyz/docs/faq/custom_repositories/)).
-2. Installera **Livebox TV Card** och ladda sedan om webbläsaren.
+Eller manuellt: sök efter **Livebox TV Card** i HACS, installera kortet och ladda sedan om webbläsaren.
 
 Har du inte HACS ännu? Följ [installationsguiden för HACS](https://hacs.xyz/docs/use/).
 
@@ -128,7 +123,7 @@ logos:
 
 ### Kanallogotyper
 Kortet innehåller kanalernas **riktiga logotyper**, lagrade **lokalt** i mappen
-[`dist/logos/`](dist/logos) (226 filer, 3,5 MB, max 256 px):
+[`dist/logos/`](dist/logos) (226 filer, 2,9 MB, max 256 px):
 
 | Integrationens lista | Kanaler | Med logotyp | Utan logotyp |
 | --- | --- | --- | --- |
@@ -136,9 +131,9 @@ Kortet innehåller kanalernas **riktiga logotyper**, lagrade **lokalt** i mappen
 | Karibien | 177 | 174 | ATV, Nina Novelas, Cheval TV |
 | Polen | 210 | 4 | stöds inte ännu |
 
-Källor: det öppna arkivet [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (168 filer), databasen
-[iptv-org](https://github.com/iptv-org/database) (56 filer: imgur, Wikimedia, kanalernas webbplatser),
-[picons](https://github.com/picons/picons) (Trace Tropical) och [france.tv](https://www.france.tv/) (Mieux).
+Källor: [Wikimedia Commons](https://commons.wikimedia.org/) (151 filer) och
+[picons](https://github.com/picons/picons) (49 filer, GPL-3.0).
+De 26 logotyperna utan fri licens (Ligue 1+, Pitchoun TV, ETV…) ersätts av kortets egna neutrala rutor med kanalens namn.
 Detaljer fil för fil finns i [`dist/logos/CREDITS.md`](dist/logos/CREDITS.md).
 
 Flera kanaler delar en fil (regionala sändningar använder France 3:s logotyp, Marmite TV använder

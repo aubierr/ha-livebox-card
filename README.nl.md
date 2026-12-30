@@ -38,19 +38,14 @@ Het eenvoudigst: klik op deze knop, hij opent de kaart direct in de Marketplace 
 
 [![Openen in de Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Of handmatig:
-1. *Instellingen → Marketplace → Toevoegen via link* → voer `https://github.com/aubierr/ha-livebox-card` in en kies *Toevoegen* (type **Dashboard** indien gevraagd).
-2. Installeer **Livebox TV Card** en herlaad daarna de browser.
+Of handmatig: zoek in *Instellingen → Marketplace* naar **Livebox TV Card**, installeer de kaart en herlaad daarna de browser.
 
 ### HACS (Home Assistant 2026.10 of ouder)
 Het eenvoudigst: klik op deze knop, hij opent de kaart direct in de HACS van je Home Assistant.
 
 [![Openen in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Of handmatig:
-1. HACS → ⋮ → *Aangepaste repositories* → voeg `https://github.com/aubierr/ha-livebox-card` toe, type **Dashboard**
-   ([HACS-hulp over aangepaste repositories](https://hacs.xyz/docs/faq/custom_repositories/)).
-2. Installeer **Livebox TV Card** en herlaad daarna de browser.
+Of handmatig: zoek **Livebox TV Card** in HACS, installeer de kaart en herlaad daarna de browser.
 
 Is HACS nog niet geïnstalleerd? Volg de [HACS-installatiegids](https://hacs.xyz/docs/use/).
 
@@ -128,7 +123,7 @@ logos:
 
 ### Zenderlogo's
 De kaart bevat de **echte zenderlogo's**, **lokaal** opgeslagen in de map
-[`dist/logos/`](dist/logos) (226 bestanden, 3,5 MB, max. 256 px):
+[`dist/logos/`](dist/logos) (226 bestanden, 2,9 MB, max. 256 px):
 
 | Lijst van de integratie | Zenders | Met logo | Zonder logo |
 | --- | --- | --- | --- |
@@ -136,9 +131,9 @@ De kaart bevat de **echte zenderlogo's**, **lokaal** opgeslagen in de map
 | Caraïben | 177 | 174 | ATV, Nina Novelas, Cheval TV |
 | Polen | 210 | 4 | nog niet ondersteund |
 
-Bronnen: de open repository [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (168 bestanden), de database
-[iptv-org](https://github.com/iptv-org/database) (56 bestanden: imgur, Wikimedia, websites van zenders),
-[picons](https://github.com/picons/picons) (Trace Tropical) en [france.tv](https://www.france.tv/) (Mieux).
+Bronnen: [Wikimedia Commons](https://commons.wikimedia.org/) (151 bestanden) en
+[picons](https://github.com/picons/picons) (49 bestanden, GPL-3.0).
+De 26 logo's zonder vrije licentie (Ligue 1+, Pitchoun TV, ETV…) zijn vervangen door eigen neutrale tegels met de zendernaam.
 De details per bestand staan in [`dist/logos/CREDITS.md`](dist/logos/CREDITS.md).
 
 Meerdere zenders delen een bestand (regionale uitzendingen gebruiken het logo van France 3, Marmite TV dat van

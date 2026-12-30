@@ -38,19 +38,14 @@ Le plus simple : cliquez sur ce bouton, il ouvre la carte directement dans le Ma
 
 [![Ouvrir dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Ou à la main :
-1. *Paramètres → Marketplace → Ajouter depuis un lien* → saisissez `https://github.com/aubierr/ha-livebox-card`, puis *Ajouter* (type **Dashboard** si demandé).
-2. Installez **Livebox TV Card**, puis rechargez le navigateur.
+Ou à la main : dans *Paramètres → Marketplace*, cherchez **Livebox TV Card**, installez-la, puis rechargez le navigateur.
 
 ### HACS (Home Assistant 2026.10 ou plus ancien)
 Le plus simple : cliquez sur ce bouton, il ouvre la carte directement dans le HACS de votre Home Assistant.
 
 [![Ouvrir dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Ou à la main :
-1. HACS → ⋮ → *Dépôts personnalisés* → ajoutez `https://github.com/aubierr/ha-livebox-card`, catégorie **Dashboard**
-   ([aide HACS sur les dépôts personnalisés](https://hacs.xyz/docs/faq/custom_repositories/)).
-2. Installez **Livebox TV Card**, puis rechargez le navigateur.
+Ou à la main : cherchez **Livebox TV Card** dans HACS, installez-la, puis rechargez le navigateur.
 
 HACS n'est pas encore installé ? Suivez le [guide d'installation de HACS](https://hacs.xyz/docs/use/).
 
@@ -128,7 +123,7 @@ logos:
 
 ### Logos des chaînes
 La carte intègre les **vrais logos** des chaînes, stockés **en local** dans le dossier
-[`dist/logos/`](dist/logos) (226 fichiers, 3,5 Mo, 256 px max) :
+[`dist/logos/`](dist/logos) (226 fichiers, 2,9 Mo, 256 px max) :
 
 | Liste de l'intégration | Chaînes | Avec logo | Sans logo |
 | --- | --- | --- | --- |
@@ -136,9 +131,9 @@ La carte intègre les **vrais logos** des chaînes, stockés **en local** dans l
 | Caraïbes | 177 | 174 | ATV, Nina Novelas, Cheval TV |
 | Pologne | 210 | 4 | non prise en charge pour l'instant |
 
-Sources : le dépôt libre [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (168 fichiers), la base
-[iptv-org](https://github.com/iptv-org/database) (56 fichiers : imgur, Wikimedia, sites des chaînes),
-[picons](https://github.com/picons/picons) (Trace Tropical) et [france.tv](https://www.france.tv/) (Mieux).
+Sources : [Wikimedia Commons](https://commons.wikimedia.org/) (151 fichiers) et
+[picons](https://github.com/picons/picons) (49 fichiers, GPL-3.0).
+Les 26 logos sans licence libre (Ligue 1+, Pitchoun TV, ETV…) sont remplacés par des vignettes neutres faites pour la carte, avec le nom de la chaîne.
 Le détail fichier par fichier est dans [`dist/logos/CREDITS.md`](dist/logos/CREDITS.md).
 
 Plusieurs chaînes partagent un fichier (les décrochages régionaux utilisent le logo France 3, Marmite TV celui de

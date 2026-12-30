@@ -38,19 +38,14 @@
 
 [![Открыть в Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Или вручную:
-1. *Настройки → Marketplace → Добавить по ссылке* → введите `https://github.com/aubierr/ha-livebox-card` и нажмите *Добавить* (тип **Dashboard**, если появится запрос).
-2. Установите **Livebox TV Card** и перезагрузите браузер.
+Или вручную: в разделе *Настройки → Marketplace* найдите **Livebox TV Card**, установите карточку и перезагрузите браузер.
 
 ### HACS (Home Assistant 2026.10 или старше)
 Проще всего: нажмите эту кнопку, она откроет карточку прямо в HACS вашего Home Assistant.
 
 [![Открыть в HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Или вручную:
-1. HACS → ⋮ → *Пользовательские репозитории* → добавьте `https://github.com/aubierr/ha-livebox-card`, тип **Dashboard**
-   ([справка HACS о пользовательских репозиториях](https://hacs.xyz/docs/faq/custom_repositories/)).
-2. Установите **Livebox TV Card** и перезагрузите браузер.
+Или вручную: найдите **Livebox TV Card** в HACS, установите карточку и перезагрузите браузер.
 
 HACS ещё не установлен? Воспользуйтесь [руководством по установке HACS](https://hacs.xyz/docs/use/).
 
@@ -128,7 +123,7 @@ logos:
 
 ### Логотипы каналов
 Карточка содержит **настоящие логотипы** каналов, которые хранятся **локально** в папке
-[`dist/logos/`](dist/logos) (226 файлов, 3,5 МБ, не более 256 px):
+[`dist/logos/`](dist/logos) (226 файлов, 2,9 МБ, не более 256 px):
 
 | Список интеграции | Каналы | С логотипом | Без логотипа |
 | --- | --- | --- | --- |
@@ -136,9 +131,9 @@ logos:
 | Карибы | 177 | 174 | ATV, Nina Novelas, Cheval TV |
 | Польша | 210 | 4 | пока не поддерживается |
 
-Источники: открытый репозиторий [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (168 файлов), база
-[iptv-org](https://github.com/iptv-org/database) (56 файлов: imgur, Wikimedia, сайты каналов),
-[picons](https://github.com/picons/picons) (Trace Tropical) и [france.tv](https://www.france.tv/) (Mieux).
+Источники: [Wikimedia Commons](https://commons.wikimedia.org/) (151 файл) и
+[picons](https://github.com/picons/picons) (49 файлов, GPL-3.0).
+26 логотипов без свободной лицензии (Ligue 1+, Pitchoun TV, ETV…) заменены собственными нейтральными плитками с названием канала.
 Подробности по каждому файлу — в [`dist/logos/CREDITS.md`](dist/logos/CREDITS.md).
 
 Некоторые каналы используют один файл (региональные выпуски — логотип France 3, Marmite TV — логотип

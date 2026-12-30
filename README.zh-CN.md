@@ -38,19 +38,14 @@
 
 [![在 Marketplace 中打开](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-或手动操作：
-1. *设置 → Marketplace → 通过链接添加* → 输入 `https://github.com/aubierr/ha-livebox-card`，然后点击*添加*（如需选择类型，请选 **Dashboard**）。
-2. 安装 **Livebox TV Card**，然后刷新浏览器。
+或手动操作：在 *设置 → Marketplace* 中搜索 **Livebox TV Card**，安装后刷新浏览器。
 
 ### HACS（Home Assistant 2026.10 或更早版本）
 最简单的方法：点击此按钮，即可直接在你的 Home Assistant 的 HACS 中打开本卡片。
 
 [![在 HACS 中打开](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-或手动操作：
-1. HACS → ⋮ → *自定义存储库* → 添加 `https://github.com/aubierr/ha-livebox-card`，类别选 **Dashboard**
-   （[HACS 自定义存储库帮助](https://hacs.xyz/docs/faq/custom_repositories/)）。
-2. 安装 **Livebox TV Card**，然后刷新浏览器。
+或手动操作：在 HACS 中搜索 **Livebox TV Card**，安装后刷新浏览器。
 
 还没有安装 HACS？请参阅 [HACS 安装指南](https://hacs.xyz/docs/use/)。
 
@@ -128,7 +123,7 @@ logos:
 
 ### 频道台标
 卡片内置频道的**真实台标**，**本地**存放在
-[`dist/logos/`](dist/logos) 文件夹中（226 个文件，3.5 MB，最大 256 px）：
+[`dist/logos/`](dist/logos) 文件夹中（226 个文件，2.9 MB，最大 256 px）：
 
 | 集成的频道列表 | 频道数 | 有台标 | 无台标 |
 | --- | --- | --- | --- |
@@ -136,9 +131,9 @@ logos:
 | 加勒比 | 177 | 174 | ATV、Nina Novelas、Cheval TV |
 | 波兰 | 210 | 4 | 暂不支持 |
 
-来源：开源存储库 [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos)（168 个文件）、
-[iptv-org](https://github.com/iptv-org/database) 数据库（56 个文件：imgur、Wikimedia、频道官网）、
-[picons](https://github.com/picons/picons)（Trace Tropical）和 [france.tv](https://www.france.tv/)（Mieux）。
+来源：[Wikimedia Commons](https://commons.wikimedia.org/)（151 个文件）和
+[picons](https://github.com/picons/picons)（49 个文件，GPL-3.0）。
+26 个没有自由许可的台标（Ligue 1+、Pitchoun TV、ETV 等）由自制的中性图块代替，显示频道名称。
 每个文件的详细信息见 [`dist/logos/CREDITS.md`](dist/logos/CREDITS.md)。
 
 部分频道共用一个文件（地方频道使用 France 3 的台标，Marmite TV 使用

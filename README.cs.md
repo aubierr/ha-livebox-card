@@ -38,19 +38,14 @@ Nejjednodušší: klikněte na toto tlačítko, otevře kartu přímo v Marketpl
 
 [![Otevřít v Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Nebo ručně:
-1. *Nastavení → Marketplace → Přidat z odkazu* → zadejte `https://github.com/aubierr/ha-livebox-card` a zvolte *Přidat* (typ **Dashboard**, pokud se zobrazí dotaz).
-2. Nainstalujte **Livebox TV Card** a poté znovu načtěte prohlížeč.
+Nebo ručně: v *Nastavení → Marketplace* vyhledejte **Livebox TV Card**, nainstalujte ji a poté znovu načtěte prohlížeč.
 
 ### HACS (Home Assistant 2026.10 nebo starší)
 Nejjednodušší: klikněte na toto tlačítko, otevře kartu přímo v HACS vašeho Home Assistantu.
 
 [![Otevřít v HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Nebo ručně:
-1. HACS → ⋮ → *Vlastní repozitáře* → přidejte `https://github.com/aubierr/ha-livebox-card`, typ **Dashboard**
-   ([nápověda HACS k vlastním repozitářům](https://hacs.xyz/docs/faq/custom_repositories/)).
-2. Nainstalujte **Livebox TV Card** a poté znovu načtěte prohlížeč.
+Nebo ručně: v HACS vyhledejte **Livebox TV Card**, nainstalujte ji a poté znovu načtěte prohlížeč.
 
 Ještě nemáte HACS? Postupujte podle [průvodce instalací HACS](https://hacs.xyz/docs/use/).
 
@@ -128,7 +123,7 @@ logos:
 
 ### Loga kanálů
 Karta obsahuje **skutečná loga** kanálů, uložená **lokálně** ve složce
-[`dist/logos/`](dist/logos) (226 souborů, 3,5 MB, max. 256 px):
+[`dist/logos/`](dist/logos) (226 souborů, 2,9 MB, max. 256 px):
 
 | Seznam integrace | Kanály | S logem | Bez loga |
 | --- | --- | --- | --- |
@@ -136,9 +131,9 @@ Karta obsahuje **skutečná loga** kanálů, uložená **lokálně** ve složce
 | Karibik | 177 | 174 | ATV, Nina Novelas, Cheval TV |
 | Polsko | 210 | 4 | zatím nepodporováno |
 
-Zdroje: otevřený repozitář [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (168 souborů), databáze
-[iptv-org](https://github.com/iptv-org/database) (56 souborů: imgur, Wikimedia, weby kanálů),
-[picons](https://github.com/picons/picons) (Trace Tropical) a [france.tv](https://www.france.tv/) (Mieux).
+Zdroje: [Wikimedia Commons](https://commons.wikimedia.org/) (151 souborů) a
+[picons](https://github.com/picons/picons) (49 souborů, GPL-3.0).
+26 log bez volné licence (Ligue 1+, Pitchoun TV, ETV…) nahrazují vlastní neutrální dlaždice s názvem kanálu.
 Podrobnosti ke každému souboru jsou v [`dist/logos/CREDITS.md`](dist/logos/CREDITS.md).
 
 Několik kanálů sdílí jeden soubor (regionální vysílání používá logo France 3, Marmite TV logo

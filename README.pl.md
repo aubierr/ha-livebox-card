@@ -38,19 +38,14 @@ Najprościej: kliknij ten przycisk, otworzy kartę bezpośrednio w Marketplace T
 
 [![Otwórz w Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Lub ręcznie:
-1. *Ustawienia → Marketplace → Dodaj z linku* → wpisz `https://github.com/aubierr/ha-livebox-card`, a następnie *Dodaj* (typ **Dashboard**, jeśli pojawi się pytanie).
-2. Zainstaluj **Livebox TV Card**, a następnie odśwież przeglądarkę.
+Lub ręcznie: w *Ustawienia → Marketplace* wyszukaj **Livebox TV Card**, zainstaluj kartę, a następnie odśwież przeglądarkę.
 
 ### HACS (Home Assistant 2026.10 lub starszy)
 Najprościej: kliknij ten przycisk, otworzy kartę bezpośrednio w HACS Twojego Home Assistant.
 
 [![Otwórz w HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=aubierr&repository=ha-livebox-card&category=plugin)
 
-Lub ręcznie:
-1. HACS → ⋮ → *Niestandardowe repozytoria* → dodaj `https://github.com/aubierr/ha-livebox-card`, typ **Dashboard**
-   ([pomoc HACS dotycząca niestandardowych repozytoriów](https://hacs.xyz/docs/faq/custom_repositories/)).
-2. Zainstaluj **Livebox TV Card**, a następnie odśwież przeglądarkę.
+Lub ręcznie: wyszukaj **Livebox TV Card** w HACS, zainstaluj kartę, a następnie odśwież przeglądarkę.
 
 Nie masz jeszcze HACS? Skorzystaj z [przewodnika instalacji HACS](https://hacs.xyz/docs/use/).
 
@@ -128,7 +123,7 @@ logos:
 
 ### Logo kanałów
 Karta zawiera **prawdziwe logo** kanałów, przechowywane **lokalnie** w folderze
-[`dist/logos/`](dist/logos) (226 plików, 3,5 MB, maks. 256 px):
+[`dist/logos/`](dist/logos) (226 plików, 2,9 MB, maks. 256 px):
 
 | Lista integracji | Kanały | Z logo | Bez logo |
 | --- | --- | --- | --- |
@@ -136,9 +131,9 @@ Karta zawiera **prawdziwe logo** kanałów, przechowywane **lokalnie** w folderz
 | Karaiby | 177 | 174 | ATV, Nina Novelas, Cheval TV |
 | Polska | 210 | 4 | jeszcze nieobsługiwana |
 
-Źródła: otwarte repozytorium [tv-logo/tv-logos](https://github.com/tv-logo/tv-logos) (168 plików), baza
-[iptv-org](https://github.com/iptv-org/database) (56 plików: imgur, Wikimedia, strony kanałów),
-[picons](https://github.com/picons/picons) (Trace Tropical) i [france.tv](https://www.france.tv/) (Mieux).
+Źródła: [Wikimedia Commons](https://commons.wikimedia.org/) (151 plików) i
+[picons](https://github.com/picons/picons) (49 plików, GPL-3.0).
+26 logo bez wolnej licencji (Ligue 1+, Pitchoun TV, ETV…) zastąpiono własnymi neutralnymi kafelkami z nazwą kanału.
 Szczegóły dla każdego pliku znajdują się w [`dist/logos/CREDITS.md`](dist/logos/CREDITS.md).
 
 Kilka kanałów korzysta z jednego pliku (wydania regionalne używają logo France 3, Marmite TV logo

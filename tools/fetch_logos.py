@@ -1,9 +1,10 @@
-"""Télécharge les logos référencés dans dist/livebox-tv-card.js vers dist/logos/ (PNG redimensionnés à 256 px max).
+"""Télécharge les logos des chaînes de dist/livebox-tv-card.js vers dist/logos/ (PNG redimensionnés à 256 px max, ou SVG).
 
 Usage : python tools/fetch_logos.py [dossier_du_depot] [--force]   (nécessite Pillow : pip install pillow)
+Sources : tools/commons_logos.json (Wikimedia Commons), tools/picons_logos.json (picons) et les vignettes OWN ci-dessous.
 Par défaut, seuls les logos absents de dist/logos/ sont téléchargés ; --force les retélécharge tous.
 """
-import io, re, sys, time, unicodedata, urllib.error, urllib.request
+import html, io, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image
 
@@ -21,10 +22,6 @@ if not card.is_file():
 src = card.read_text(encoding="utf-8")
 
 # Tolérant à la mise en forme (espaces, guillemets simples ou doubles, virgule finale, commentaires).
-m = re.search(r"""\bconst\s+LOGO_BASE\s*=\s*(["'`])(.+?)\1""", src)
-if not m:
-    sys.exit("Constante LOGO_BASE introuvable dans livebox-tv-card.js")
-base = m.group(2)
 m = re.search(r"\bconst\s+CHANNEL_LOGOS\s*=\s*\{([\s\S]*?)^\s*\}\s*;?", src, flags=re.M)
 if not m:
     sys.exit("Table CHANNEL_LOGOS introuvable dans livebox-tv-card.js")
@@ -48,11 +45,6 @@ for line in m.group(1).splitlines():
 if not table:
     sys.exit("Table CHANNEL_LOGOS vide")
 
-def slugify(s):
-    s = unicodedata.normalize("NFD", s)
-    s = "".join(c for c in s if unicodedata.category(c) != "Mn").lower().replace("+", "plus")
-    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-
 def resolve(name, path):
     """Suit un alias « =AUTRE NOM » vers l'entrée visée."""
     if path.startswith("="):
@@ -62,21 +54,15 @@ def resolve(name, path):
         return target, table[target]
     return name, path
 
+m = re.search(r"\bconst\s+SVG_LOGOS\s*=\s*new Set\(\[([\s\S]*?)\]\)", src)
+if not m:
+    sys.exit("Constante SVG_LOGOS introuvable dans livebox-tv-card.js")
+SVG_LOGOS = set(re.findall(r'"([^"]+)"', m.group(1)))
+
 def local_name(name, path):
     """Doit rester identique à _builtinLogos() dans la carte."""
     name, path = resolve(name, path)
-    if re.match(r"^https?:", path):
-        return slugify(name) + (".svg" if path.lower().endswith(".svg") else ".png")
-    if path.startswith("@"):
-        return path[1:] + ".png"
-    return path.split("/")[-1] + ".png"
-
-# Logos « @nom » : pas d'équivalent en ligne utilisable tel quel, l'image est fabriquée à partir de cette source.
-LOCAL_SOURCES = {
-    # visuel officiel de la chaîne sur france.tv : logo blanc sur fond sombre, extrait et rendu transparent
-    "mieux": ("https://medias.france.tv/hkh5OI4-RzN_ubxlij12nFrGAGA/880x0/filters:quality(85):format(jpeg)/q/o/p/phpgaepoq.jpg",
-              "light-on-dark"),
-}
+    return path + (".svg" if path in SVG_LOGOS else ".png")
 
 def light_on_dark(im):
     """Logo clair sur fond sombre uni -> logo blanc sur fond transparent, recadré."""
@@ -131,8 +117,59 @@ def download(url, tries=4):
 
 # Logos fournis à la verticale par la source : rotation en degrés (sens antihoraire, comme Pillow).
 ROTATE = {
-    "arte-fr.png": -90,  # « arte » se lit de bas en haut dans tv-logos
+    "arte-fr.png": -90,
 }
+
+# Chaînes sans logo sous licence libre : vignette neutre avec le nom, faite pour la carte (licence MIT).
+OWN = {
+    "ligue-1plus-fr.svg": ("LIGUE", "1+"),
+    **{f"ligue-1plus-{n}-fr.svg": ("LIGUE", f"1+ {n}") for n in range(2, 10)},
+    "pitchoun-tv-fr.svg": ("PITCHOUN", "TV"),
+    "aplus-kids.svg": ("A+", "KIDS"),
+    "b-one.svg": ("B-ONE",),
+    "etv.svg": ("ETV",),
+    "imearth.svg": ("IMEARTH",),
+    "io-tv.svg": ("IO TV",),
+    "kanal-austral.svg": ("KANAL", "AUSTRAL"),
+    "kourou-tv.svg": ("KOUROU", "TV"),
+    "l-esprit-sorcier.svg": ("L'ESPRIT", "SORCIER"),
+    "maisons-travaux-tv.svg": ("MAISONS &", "TRAVAUX"),
+    "marmiton-tv.svg": ("MARMITON",),
+    "melody-d-afrique.svg": ("MELODY", "D'AFRIQUE"),
+    "men-s-up-tv.svg": ("MEN'S UP", "TV"),
+    "sqool-tv.svg": ("SQOOL", "TV"),
+    "sunu-yeuf.svg": ("SUNU", "YEUF"),
+    "tech-co.svg": ("TECH", "& CO"),
+    "top-sante-tv.svg": ("TOP", "SANTÉ"),
+}
+
+def own_logo(*words):
+    """Une ligne par mot, centrée, à la plus grande taille qui tient dans 200 x 150."""
+    texts, sizes = "", [min(72, int(190 / (0.72 * len(w)))) for w in words]
+    y = (150 - sum(sizes) * 1.05) / 2
+    for word, size in zip(words, sizes):
+        y += size * 1.05
+        fit = ' textLength="190" lengthAdjust="spacingAndGlyphs"' if size < 72 else ""
+        texts += f'<text x="100" y="{y - size * 0.17:.0f}" font-size="{size}"{fit}>{html.escape(word, quote=False)}</text>'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150" fill="#fff" '
+            'font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">'
+            f'<title>{html.escape(" ".join(words), quote=False)}</title>{texts}</svg>\n')
+
+# Versions sous licence libre, prioritaires sur l'URL de la carte : fichier -> titre, URL, licence et auteur sur Commons.
+COMMONS = json.loads((Path(__file__).parent / "commons_logos.json").read_text(encoding="utf-8"))
+
+# Logos repris du dépôt picons (GPL-3.0), à une version figée : fichier -> nom du fichier d'origine.
+PICONS = json.loads((Path(__file__).parent / "picons_logos.json").read_text(encoding="utf-8"))
+PICONS_URL = f"https://cdn.jsdelivr.net/gh/picons/picons@{PICONS['commit']}/build-source/logos/"
+
+def commons_logo(fn, im):
+    """Prépare un logo de Commons : fond uni retiré des JPEG, marges transparentes recadrées."""
+    if fn == "mieux.png":
+        im = light_on_dark(im)  # logo blanc sur fond violet uni
+    elif im.format == "JPEG":
+        im = trim_background(im)
+    im = im.convert("RGBA")
+    return im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
 
 out = repo / "dist" / "logos"
 out.mkdir(exist_ok=True)
@@ -141,15 +178,16 @@ for name, path in table.items():
     if path.startswith("="):
         resolve(name, path)  # vérifie seulement l'alias
         continue
-    transform = None
-    if path.startswith("@"):
-        if path[1:] not in LOCAL_SOURCES:
-            fails.append(f"{name}: source inconnue pour {path} (LOCAL_SOURCES)")
-            continue
-        url, transform = LOCAL_SOURCES[path[1:]]
-    else:
-        url = path if re.match(r"^https?:", path) else f"{base}{path if '/' in path else 'france/' + path}.png"
     fn = local_name(name, path)
+    if fn in COMMONS:
+        url = COMMONS[fn]["url"]
+    elif fn in PICONS["files"]:
+        url = PICONS_URL + PICONS["files"][fn]
+    elif fn in OWN:
+        url = "own:" + fn
+    else:
+        fails.append(f"{name}: aucune source pour {fn}")
+        continue
     if fn in done:
         if done[fn] != url:
             fails.append(f"{name}: le fichier {fn} est déjà utilisé par une autre URL")
@@ -160,6 +198,10 @@ for name, path in table.items():
         total += (out / fn).stat().st_size
         continue
     try:
+        if fn in OWN:
+            (out / fn).write_text(own_logo(*OWN[fn]), encoding="utf-8", newline="\n")
+            total += (out / fn).stat().st_size
+            continue
         data = download(url)
         fetched += 1
         if fn.endswith(".svg"):
@@ -169,8 +211,8 @@ for name, path in table.items():
         else:
             im = Image.open(io.BytesIO(data))
             im.load()
-            if transform == "light-on-dark":
-                im = light_on_dark(im)
+            if fn in COMMONS:
+                im = commons_logo(fn, im)
             elif im.mode not in ("RGBA", "LA", "P") or (im.mode == "P" and "transparency" not in im.info):
                 im = trim_background(im)  # JPEG ou image sans transparence : fond uni retiré
             im = im.convert("RGBA")
@@ -183,24 +225,41 @@ for name, path in table.items():
         fails.append(f"{name}: {e}")
 
 def source_of(url):
-    if "tv-logo/tv-logos" in url:
-        return "tv-logos"
-    if "picons/picons" in url:
-        return "picons"
-    if "france.tv" in url:
-        return "france.tv"
-    return "iptv-org"
+    if url in COMMONS_URLS:
+        return "commons"
+    if url.startswith("own:"):
+        return "carte"
+    return "picons"
 
+def origin(fn):
+    """Lien vers la source ; auteur et licence pour les logos de Commons (exigés par CC BY et CC BY-SA)."""
+    if fn in OWN:
+        return "—", "MIT"
+    if source_of(done[fn]) == "picons":
+        page = re.sub(r"https://cdn\.jsdelivr\.net/gh/picons/picons@(\w+)/",
+                      r"https://github.com/picons/picons/blob/\1/", done[fn])
+        return f"[lien]({page})", "[GPL-3.0](LICENSE-picons-GPL-3.0.txt)"
+    if fn not in COMMONS:
+        raise SystemExit(f"Source sans licence connue : {fn}")
+    c = COMMONS[fn]
+    page = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(c["title"].replace(" ", "_"))
+    lic = "Domaine public" if c["license"] == "Public domain" else c["license"]
+    if c["license_url"]:
+        lic = f"[{lic}]({c['license_url']})"
+    if c["license"].startswith("CC BY"):
+        lic += " — " + c["author"].replace("|", "/")
+    return f"[lien]({page})", lic
+
+COMMONS_URLS = {c["url"] for c in COMMONS.values()}
 SOURCES = {
-    "tv-logos": ("[tv-logo/tv-logos](https://github.com/tv-logo/tv-logos)",
-                 "logos proposés par le projet sous licences Creative Commons CC BY-SA / CC BY-NC-SA "
-                 "(usage non commercial pour une partie d'entre eux)"),
-    "picons": ("[picons/picons](https://github.com/picons/picons)", "dépôt sous licence GPL-3.0"),
-    "iptv-org": ("[iptv-org/database](https://github.com/iptv-org/database)",
-                 "URLs d'images référencées par la base (Unlicense pour les données) ; les images elles-mêmes "
-                 "appartiennent aux chaînes"),
-    "france.tv": ("[france.tv](https://www.france.tv/)",
-                  "visuel officiel de la chaîne, dont le logo a été extrait sur fond transparent"),
+    "commons": ("[Wikimedia Commons](https://commons.wikimedia.org/)",
+                "versions sous licence libre ou dans le domaine public ; licence et auteur indiqués dans le tableau. "
+                "Images redimensionnées et recadrées, fond uni retiré pour certaines"),
+    "picons": ("[picons/picons](https://github.com/picons/picons)",
+               "dépôt sous licence [GPL-3.0](LICENSE-picons-GPL-3.0.txt), texte joint ; SVG repris tels quels, "
+               "PNG redimensionnés"),
+    "carte": ("Livebox TV Card",
+              "vignettes neutres avec le nom de la chaîne, faites pour la carte faute de logo sous licence libre"),
 }
 channels_by_file = {}
 for name, path in table.items():
@@ -210,7 +269,8 @@ lines = [
     "",
     "Les logos de ce dossier sont des **marques déposées appartenant à leurs détenteurs respectifs** "
     "(chaînes et groupes audiovisuels). Ils sont fournis uniquement pour identifier les chaînes, dans le cadre "
-    "d'un usage personnel et non commercial. Ils ne sont **pas** couverts par la licence MIT du projet.",
+    "d'un usage personnel et non commercial. Ils ne sont **pas** couverts par la licence MIT du projet, "
+    "sauf les vignettes faites pour la carte.",
     "",
     "Les images ont été redimensionnées (256 px max) et converties en PNG, sauf les SVG.",
     "Si vous êtes détenteur d'un de ces logos et souhaitez son retrait, ouvrez une issue sur le dépôt.",
@@ -220,11 +280,13 @@ lines = [
 ]
 for key, (link, note) in SOURCES.items():
     count = sum(1 for u in done.values() if source_of(u) == key)
-    lines.append(f"- {link} — {count} fichier{'s' if count > 1 else ''} : {note}.")
-lines += ["", "## Fichiers", "", "| Fichier | Chaînes | Source | Origine |", "| --- | --- | --- | --- |"]
+    if count:
+        lines.append(f"- {link} — {count} fichier{'s' if count > 1 else ''} : {note}.")
+lines += ["", "## Fichiers", "", "| Fichier | Chaînes | Source | Origine | Licence et auteur |", "| --- | --- | --- | --- | --- |"]
 for fn in sorted(done):
     chans = ", ".join(channels_by_file[fn][:3]) + (f" (+{len(channels_by_file[fn]) - 3})" if len(channels_by_file[fn]) > 3 else "")
-    lines.append(f"| `{fn}` | {chans.replace('|', '/')} | {source_of(done[fn])} | [lien]({done[fn]}) |")
+    link, lic = origin(fn)
+    lines.append(f"| `{fn}` | {chans.replace('|', '/')} | {source_of(done[fn])} | {link} | {lic} |")
 (out / "CREDITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 print(f"{len(table)} chaînes -> {len(done)} fichiers ({fetched} téléchargés, {skipped} déjà présents), "

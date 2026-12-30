@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.3
+
+### Modifications
+
+- **Logos des chaînes remplacés par des versions sous licence libre** : 151 viennent de Wikimedia Commons et 49 de picons (GPL-3.0). Les logos de tv-logos, dont une partie était réservée à un usage non commercial, ne sont plus utilisés. La licence de chaque fichier est indiquée dans `CREDITS.md`, avec l'auteur quand elle l'exige.
+- **26 logos sont remplacés par une vignette avec le nom de la chaîne**, faute de version libre : Ligue 1+ (toutes les chaînes), Pitchoun TV, ETV, Kourou TV, L'Esprit Sorcier, Marmiton TV…
+- Quelques logos changent d'aspect, et davantage s'affichent sur fond clair pour rester lisibles.
+- **Mêmes logos pour tout le monde** : quand seule la carte est installée, sans le dossier `logos/`, ils sont maintenant chargés depuis le dépôt de la carte, à la même version, et non plus depuis d'autres sites.
+
 ## 1.2.2
 
 ### Nouveau

@@ -9,7 +9,8 @@
   #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
   .t { text-align: center; }
   .t div { width: 72px; height: 72px; margin: 0 auto 4px; border-radius: 14px; background: radial-gradient(circle at 30% 20%, #3a3d45, #1b1d22); display: grid; place-items: center; }
-  .t img { max-width: 72%; max-height: 72%; object-fit: contain; }
+  .t .light { background: radial-gradient(circle at 30% 20%, #ffffff, #e6e8ec); }
+  .t img { width: 52px; height: 52px; object-fit: contain; }
   .bad div { outline: 3px solid red; }
 </style>
 </head>
@@ -19,18 +20,22 @@
 <script>
 (async () => {
   const src = await (await fetch('../dist/livebox-tv-card.js')).text();
-  const base = /const\s+LOGO_BASE\s*=\s*"([^"]+)"/.exec(src)[1];
+  const svg = new Set(/const SVG_LOGOS = new Set\(\[([\s\S]*?)\]\)/.exec(src)[1].match(/[^",\s]+/g));
+  const light = new Set(/const LIGHT_LOGOS = new Set\(\[([\s\S]*?)\]\)/.exec(src)[1].match(/[^",\s]+/g));
   const body = /const\s+CHANNEL_LOGOS\s*=\s*\{([\s\S]*?)\n\};/.exec(src)[1].replace(/^\s*\/\/.*$/gm, '');
   const map = JSON.parse('{' + body.trim().replace(/,$/, '') + '}');
-  const only = new URLSearchParams(location.search).get('only') === 'url';
-  const url = (p) => /^https?:/.test(p) ? p : base + (p.includes('/') ? p : 'france/' + p) + '.png';
-  const entries = Object.entries(map).filter(([, p]) => !only || /^https?:/.test(p));
+  // même nom de fichier que _builtinLogos() dans la carte
+  const url = (k, p) => {
+    if (p.startsWith('=')) return url(p.slice(1), map[p.slice(1)]);
+    return '../dist/logos/' + p + (svg.has(p) ? '.svg' : '.png');
+  };
+  const entries = Object.entries(map);
   let bad = [];
   await Promise.all(entries.map(([k, p]) => new Promise((r) => {
     const t = document.createElement('div'); t.className = 't';
-    const i = new Image(); i.src = url(p);
+    const i = new Image(); i.src = url(k, p);
     i.onload = () => r(); i.onerror = () => { t.classList.add('bad'); bad.push(k); r(); };
-    const w = document.createElement('div'); w.appendChild(i); t.append(w, k);
+    const w = document.createElement('div'); w.classList.toggle('light', light.has(url(k, p).split('/').pop())); w.appendChild(i); t.append(w, k);
     document.getElementById('grid').appendChild(t);
   })));
   document.getElementById('sum').textContent = `${entries.length} logos, échecs : ${bad.length} ${bad.join(', ')}`;

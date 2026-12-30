@@ -23,18 +23,15 @@ for (const [lang, texts] of Object.entries(i18n)) {
 }
 
 // Même nom de fichier que _builtinLogos() dans la carte
-const slugify = (s) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/\+/g, "plus").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const logos = constant("CHANNEL_LOGOS");
+const svgLogos = new Set(src.match(/^const SVG_LOGOS = new Set\(\[([\s\S]*?)\]\);/m)?.[1].match(/[^",\s]+/g));
+if (!svgLogos.size) errors.push("Constante SVG_LOGOS introuvable ou vide");
 for (const [name, path] of Object.entries(logos)) {
   if (path.startsWith("=")) {
     if (!logos[path.slice(1)]) errors.push(`${name} : alias vers « ${path.slice(1)} », absent`);
     continue;
   }
-  const file = /^https?:/.test(path)
-    ? `${slugify(name)}${/\.svg$/i.test(path) ? ".svg" : ".png"}`
-    : `${path.replace(/^@/, "").split("/").pop()}.png`;
+  const file = path + (svgLogos.has(path) ? ".svg" : ".png");
   if (!existsSync(new URL(`../dist/logos/${file}`, import.meta.url))) errors.push(`${name} : dist/logos/${file} absent`);
 }
 
